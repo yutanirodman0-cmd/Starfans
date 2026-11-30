@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STAR VS FANS — Archive</title>
+<meta name="description" content="Star vs Fans: independent multilingual fan archive for Star vs. the Forces of Evil.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#0E1442;
+  --bg2:#1A2B72;
+  --bg3:#243E8E;
+  --c1:rgba(255,255,255,.065);
+  --c2:rgba(255,255,255,.13);
+  --c3:rgba(20,29,92,.78);
+  --bd:rgba(255,255,255,.12);
+  --gold:#F2CF6E;
+  --gold2:#E2AC43;
+  --iv:#F6F1E4;
+  --soft:#A9C3E6;
+  --cyan:#8AD9EE;
+  --rose:#E9B1A3;
+  --rad:20px;
+  --sh:0 12px 32px rgba(6,10,36,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--iv);
+  font-family:'Readex Pro',system-ui,-apple-system,sans-serif;
+  font-weight:300;
+  line-height:1.85;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -30 400 190'%3E%3Cg fill='%230B1038' fill-opacity='.88'%3E%3Crect x='150' y='60' width='100' height='100'/%3E%3Crect x='130' y='40' width='26' height='120'/%3E%3Cpolygon points='130,40 143,6 156,40'/%3E%3Crect x='244' y='30' width='26' height='130'/%3E%3Cpolygon points='244,30 257,-4 270,30'/%3E%3Crect x='186' y='20' width='28' height='140'/%3E%3Cpolygon points='186,20 200,-20 214,20'/%3E%3Crect x='40' y='105' width='60' height='55'/%3E%3Cpolygon points='40,105 70,75 100,105'/%3E%3Crect x='300' y='95' width='60' height='65'/%3E%3Cpolygon points='300,95 330,62 360,95'/%3E%3C/g%3E%3C/svg%3E") no-repeat 50% 100%/min(980px,155%) auto,
+    radial-gradient(760px 520px at 88% 95%,rgba(233,177,163,.18),transparent 65%),
+    radial-gradient(640px 440px at 12% 15%,rgba(138,217,238,.12),transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%,var(--bg3) 100%);
+}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:rgba(10,14,48,.6)}
+::-webkit-scrollbar-thumb{background:rgba(242,207,110,.35);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:rgba(242,207,110,.6)}
+
+.moons{position:fixed;top:86px;inset-inline-end:16px;width:136px;height:136px;pointer-events:none;z-index:0;opacity:.82}
+.moons i{position:absolute;left:50%;top:50%;border-radius:50%}
+.m1{width:46px;height:46px;margin:-23px 0 0 -23px;background:#F2DDB8;box-shadow:inset -8px -6px 0 rgba(150,110,120,.25),0 0 28px rgba(242,207,110,.22)}
+.m1::after{content:"";position:absolute;left:-17px;right:-17px;top:50%;height:14px;margin-top:-7px;border:2px solid rgba(242,207,110,.72);border-radius:50%;transform:rotate(-18deg)}
+.mn{position:absolute;inset:0;animation:orb 60s linear infinite}.mn.b{animation-duration:110s;animation-direction:reverse}
+.m2{width:16px;height:16px;margin:-8px 0 0 -8px;transform:translateX(54px);background:#E8D2C0}
+.m3{width:10px;height:10px;margin:-5px 0 0 -5px;transform:translateX(-62px);background:#D9C7E0}
+@keyframes orb{to{transform:rotate(360deg)}}
+
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.s{position:absolute;border-radius:50%;background:var(--iv);animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.22;transform:scale(.85)}}
+
+h1,h2,h3,h4,.brand{font-family:'Readex Pro',system-ui,sans-serif;font-weight:600;margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+#app{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh;width:100%}
+
+/* Header */
+.hd-wrap{position:sticky;top:max(8px,env(safe-area-inset-top,8px));z-index:30;padding:0 12px;margin-top:8px}
+header{
+  max-width:1040px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  background:var(--c3);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--bd);
+  padding:8px 14px;
+  border-radius:20px;
+  box-shadow:var(--sh);
+  position:relative;
+}
+.h-left,.h-right{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  letter-spacing:1.5px;
+  font-size:15px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.lgi{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(242,207,110,.65);background:rgba(255,255,255,.08)}
+.ib{
+  color:var(--gold);
+  padding:7px 11px;
+  border-radius:12px;
+  font-size:14px;
+  transition:background .2s,transform .2s;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.ib:hover{background:var(--c2)}
+.ib:active{transform:scale(.96)}
+
+nav{
+  display:none;
+  position:absolute;
+  top:calc(100% + 8px);
+  inset-inline:0;
+  background:rgba(16,24,74,.97);
+  backdrop-filter:blur(16px);
+  border:1px solid var(--bd);
+  border-radius:18px;
+  padding:10px;
+  flex-direction:column;
+  gap:4px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
+}
+nav.show{display:flex;animation:fi .2s ease}
+nav a{padding:10px 14px;border-radius:12px;font-size:14px;color:var(--iv);transition:background .2s,color .2s}
+nav a:hover{background:var(--c2)}
+nav a.cur{background:rgba(242,207,110,.18);color:var(--gold);font-weight:500}
+.lgrow{display:flex;flex-wrap:wrap;gap:6px;padding:4px 4px 10px;margin-bottom:6px;border-bottom:1px solid var(--bd)}
+
+/* Responsive Desktop Nav */
+@media(min-width:900px){
+  #mb{display:none}
+  nav{
+    display:flex!important;
+    position:static;
+    flex-direction:row;
+    align-items:center;
+    background:none;
+    border:0;
+    padding:0;
+    box-shadow:none;
+    backdrop-filter:none;
+    gap:2px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  nav .lgrow{display:none}
+  nav a{padding:6px 11px;font-size:13px;border-radius:11px;white-space:nowrap}
+}
+
+/* Main */
+main{
+  width:100%;
+  max-width:1040px;
+  margin:0 auto;
+  padding:18px 16px 50px;
+  flex:1;
+  animation:fi .4s ease;
+}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* UI Elements */
+.kick{color:var(--gold);font-size:13px;font-weight:500;letter-spacing:.4px}
+.sub{color:var(--soft);font-size:15px;margin:6px 0 18px}
+.chip{
+  background:var(--c1);
+  border:1px solid var(--bd);
+  color:var(--iv);
+  padding:7px 16px;
+  border-radius:99px;
+  font-size:13px;
+  transition:all .2s;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.chip:hover{background:var(--c2);border-color:rgba(242,207,110,.5)}
+.chip.on{background:var(--gold);color:#121850;border-color:var(--gold);font-weight:600}
+.btn{
+  background:linear-gradient(135deg,#F8DC7A,#E5AF3B);
+  color:#141C4E;
+  padding:11px 24px;
+  border-radius:99px;
+  font-weight:600;
+  font-size:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 6px 20px rgba(242,207,110,.25);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(242,207,110,.35)}
+.btn.sec{background:var(--c2);color:var(--iv);border:1px solid var(--bd);box-shadow:none}
+.btn.sec:hover{border-color:var(--gold);background:rgba(255,255,255,.18)}
+
+/* Hero */
+.hero{padding:22px 0 16px;text-align:center}
+.hl-wrap{position:relative;width:min(44vw,176px);margin:0 auto 16px}
+.hl-wrap::after{
+  content:"";
+  position:absolute;
+  inset:-7px;
+  border-radius:50%;
+  border:1px dashed rgba(242,207,110,.45);
+  animation:orb 36s linear infinite;
+  pointer-events:none;
+}
+.hl{
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  border-radius:50%;
+  border:2.5px solid var(--gold);
+  object-fit:cover;
+  box-shadow:0 0 36px rgba(242,207,110,.22);
+  background:rgba(18,24,80,.8);
+}
+.hero h1{
+  font-size:clamp(26px,5.5vw,44px);
+  line-height:1.45;
+  margin-top:6px;
+  background:linear-gradient(95deg,#F6F1E4 15%,#9ED8EA 60%,#F2CF6E 95%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p{color:var(--soft);max-width:600px;margin:10px auto 20px;font-size:15px}
+.hero-act{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:22px}
+
+/* Stats strip */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{
+  background:var(--c1);
+  border:1px solid var(--bd);
+  border-radius:16px;
+  padding:12px 14px;
+  text-align:center;
+  backdrop-filter:blur(8px);
+}
+.stat b{display:block;font-size:20px;color:var(--gold);line-height:1.3}
+.stat span{font-size:12px;color:var(--soft)}
+
+/* Grids & Cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+@media(min-width:720px){.grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:720px){.grid.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:460px){.grid.cols1m{grid-template-columns:1fr}}
+
+.card{
+  background:var(--c1);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--bd);
+  border-radius:var(--rad);
+  padding:16px;
+  min-height:108px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:4px;
+  transition:transform .25s,background .25s,border-color .25s,box-shadow .25s;
+  position:relative;
+  overflow:hidden;
+}
+.card:hover{transform:translateY(-3px);background:var(--c2);border-color:rgba(242,207,110,.75);box-shadow:var(--sh)}
+.card h3{font-size:17px;line-height:1.4}
+.card small{color:var(--soft);font-size:12.5px;line-height:1.55}
+.c-ic{font-size:20px;margin-bottom:auto;opacity:.9}
+.big{grid-column:span 2;min-height:136px}
+.gold{background:linear-gradient(135deg,#F5DC9F,#D5A755);color:#0D143B;border-color:transparent}
+.gold:hover{background:linear-gradient(135deg,#FAE6B6,#E1B667);border-color:transparent}
+.gold small,.gold .c-ic{color:#162052}
+
+/* Fact box & Bar */
+.box{
+  background:var(--c1);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--bd);
+  border-radius:18px;
+  padding:16px 18px;
+  margin:12px 0;
+}
+.box h3,.box h4{margin-bottom:6px;color:var(--gold);font-size:16px}
+.fact-box{
+  background:linear-gradient(135deg,rgba(138,217,238,.1),rgba(242,207,110,.08));
+  border:1px solid rgba(242,207,110,.3);
+}
+.fact-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.bar{
+  background:var(--c1);
+  border:1px solid var(--bd);
+  border-radius:18px;
+  padding:14px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  color:var(--iv);
+  font-size:14px;
+  transition:border-color .2s,background .2s;
+}
+.bar:hover{border-color:var(--gold);background:var(--c2)}
+
+/* Search & Filters */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+input{
+  font:inherit;
+  background:rgba(14,20,66,.65);
+  color:var(--iv);
+  border:1px solid var(--bd);
+  border-radius:99px;
+  padding:10px 18px;
+  flex:1;
+  min-width:180px;
+  outline:none;
+  transition:border-color .2s;
+}
+input:focus{border-color:var(--gold)}
+.cnt{font-size:12px;color:var(--soft)}
+
+/* Character Avatars & Profiles */
+.av{
+  aspect-ratio:1;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,255,255,.07);
+  margin-bottom:10px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
+}
+.cav{
+  height:210px;
+  border-radius:22px;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--bd);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  box-shadow:var(--sh);
+}
+.cav.ph{height:auto;aspect-ratio:1024/795;max-width:460px;margin-inline:auto}
+.av img,.cav img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.av svg{width:82%;height:82%}
+.cav svg{height:88%;width:auto}
+
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.meta-item{background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:14px;padding:10px 14px}
+.meta-item small{display:block;color:var(--gold);font-size:11px;margin-bottom:2px}
+.meta-item span{font-size:13.5px;color:var(--iv)}
+
+.pg{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--bd);
+  padding:4px 14px;
+  border-radius:99px;
+  font-size:13px;
+  margin:3px;
+  transition:border-color .2s,background .2s;
+}
+.pill:hover{border-color:var(--gold);background:var(--c2)}
+.badge{
+  display:inline-block;
+  font-size:11px;
+  padding:2px 10px;
+  border-radius:99px;
+  background:rgba(242,207,110,.15);
+  color:var(--gold);
+  border:1px solid rgba(242,207,110,.3);
+}
+.badge.cyan{background:rgba(138,217,238,.14);color:var(--cyan);border-color:rgba(138,217,238,.3)}
+.badge.rose{background:rgba(233,177,163,.16);color:var(--rose);border-color:rgba(233,177,163,.35)}
+
+/* Spoilers */
+.sp-wrap{margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)}
+.sp{
+  filter:blur(6px);
+  user-select:none;
+  transition:filter .3s;
+  background:rgba(10,15,50,.45);
+  padding:10px 14px;
+  border-radius:12px;
+  margin:8px 0 0;
+  color:var(--soft);
+  font-size:14px;
+}
+.sp.v{filter:none;user-select:auto}
+
+/* Timeline (Starco) */
+.tl{position:relative;padding-inline-start:20px;margin:18px 0;border-inline-start:2px solid rgba(242,207,110,.35)}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item::before{
+  content:"✦";
+  position:absolute;
+  inset-inline-start:-29px;
+  top:14px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--bg);
+  color:var(--gold);
+  border:1.5px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+}
+
+/* Gallery placeholders */
+.gal-slot{
+  border:1px dashed rgba(242,207,110,.4);
+  background:rgba(255,255,255,.04);
+  border-radius:18px;
+  padding:22px 16px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:170px;
+}
+.gal-slot .g-ic{font-size:30px}
+
+/* Scroll to top */
+#topBtn{
+  position:fixed;
+  bottom:20px;
+  inset-inline-end:18px;
+  z-index:25;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:rgba(20,29,92,.9);
+  border:1px solid var(--gold);
+  color:var(--gold);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  box-shadow:var(--sh);
+  font-size:18px;
+}
+#topBtn.show{display:flex}
+
+footer{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  color:var(--soft);
+  font-size:12.5px;
+  padding:18px 16px 32px;
+  border-top:1px solid rgba(255,255,255,.08);
+  background:rgba(10,14,48,.35);
+}
+.ft-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:8px}
+.ft-links a:hover{color:var(--gold)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;position:relative;z-index:60">JavaScript is required / يرجى تفعيل جافاسكربت.</p></noscript>
+<div id="stars" aria-hidden="true"></div>
+<div class="moons" aria-hidden="true"><i class="m1"></i><div class="mn"><i class="m2"></i></div><div class="mn b"><i class="m3"></i></div></div>
+
+<div id="app">
+  <div class="hd-wrap">
+    <header>
+      <span class="h-left">
+        <button class="ib" id="mb" aria-label="menu">&#9776;</button>
+        <button class="ib" id="bk" hidden></button>
+      </span>
+      <a href="#/" class="brand"><img class="lgi" alt="STAR VS FANS">STAR VS FANS</a>
+      <nav id="nv"></nav>
+      <span class="h-right">
+        <button class="ib" id="sb" aria-label="search">&#128269;</button>
+        <button class="ib" id="lb" aria-label="language"></button>
+      </span>
+    </header>
+  </div>
+
+  <main id="mn"></main>
+  <footer id="ft"></footer>
+</div>
+
+<button id="topBtn" aria-label="Top">&#8593;</button>
+
+<script>
+// =========================================================================
+// [الصق هنا كود الصور من ملفك الأصلي]
+// انسخ السطر الذي يبدأ بـ: var LOGO="data:image/webp... وينتهي بـ ..."};
+// وضعه بدلاً من السطرين التاليين مباشرة:
+var LOGO = "";
+var IMG = {};
+// =========================================================================
+
+// شعار احتياطي أنيق يظهر تلقائياً إذا لم يتم لصق LOGO بعد
+var FALLBACK_LOGO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%23284399'/%3E%3Cstop offset='100%25' stop-color='%23101648'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='58' fill='url(%23g)' stroke='%23F2CF6E' stroke-width='3'/%3E%3Ccircle cx='60' cy='60' r='48' fill='none' stroke='%238AD9EE' stroke-opacity='.35' stroke-dasharray='4 4'/%3E%3Cpath d='M60 22l9.5 22.5L94 47l-18.5 16 5.5 24L60 74.5 39 87l5.5-24L26 47l24.5-2.5z' fill='%23F2CF6E'/%3E%3Ccircle cx='60' cy='58' r='7' fill='%23101648'/%3E%3C/svg%3E";
+function getLogo(){ return (typeof LOGO === 'string' && LOGO.length > 20) ? LOGO : FALLBACK_LOGO; }
+document.querySelectorAll('.lgi').forEach(function(i){ i.src = getLogo(); });
+
+var LANGS = ['ar','en','es'];
+
+var N = {
+  ar:['دليل الشخصيات','الحلقات والمواسم','التفاصيل الخفية','Starco','معرض المعجبين','قناة تيليغرام','عن الموقع'],
+  en:['Characters','Episodes & seasons','Hidden details','Starco','Fan gallery','Telegram channel','About'],
+  es:['Personajes','Episodios y temporadas','Detalles ocultos','Starco','Galería de fans','Canal de Telegram','Acerca de']
+};
+
+var D = {
+  ar:['ملفات 20 شخصية مع صلاتها وصفاتها','ملخصات المواسم الأربعة وأبرز الحلقات والأسرار','رموز مؤكدة، تحليلات، ونظريات الجمهور','رحلة ستار وماركو موسماً بعد موسم','أعمال المعجبين الفنية بإذن أصحابها','اقتراحاتكم ومشاركاتكم لتطوير الأرشيف','فكرة المشروع وإخلاء المسؤولية'],
+  en:['20 character profiles, traits, and bonds','All 4 seasons, key episodes, and secrets','Confirmed clues, analysis, and fan theories','The journey of Star and Marco season by season','Community fan art shared with permission','Send suggestions and fan works','Project vision and legal disclaimer'],
+  es:['20 perfiles, rasgos y vínculos','Las 4 temporadas, episodios clave y secretos','Pistas confirmadas, análisis y teorías','La historia de Star y Marco temporada a temporada','Arte de fans compartido con permiso','Envía sugerencias y obras','Idea del proyecto y aviso legal']
+};
+
+var ICONS = ['✦','📺','🔍','💛','🎨','✈️','📜'];
+
+var T = {
+  ar:{
+    d:'rtl',
+    k:'أرشيف جماهيري مستقل • 3 لغات',
+    h:'رحلة هادئة في عالم نجمة والقوى الشريرة',
+    i:'دليل عربي وعالمي مرتب يجمع الشخصيات، ملخصات المواسم، التفاصيل الخفية، وقصة Starco في مكان واحد مريح وسلس.',
+    cta1:'استكشف الشخصيات',
+    cta2:'قصة Starco',
+    stats:[['+20','شخصية مفصّلة'],['4 مواسم','77 حلقة • 140 فقرة'],['3 لغات','عربي • EN • ES'],['أرشيف حيّ','أسرار ونظريات']],
+    q:'ابحث باسم الشخصية أو قصتها...',
+    all:'الكل',
+    c:['الرئيسية','الحلفاء','العائلة','الخصوم'],
+    pv:'الشخصية السابقة',
+    nx:'الشخصية التالية',
+    sp:'تنبيه حرق: اضغط لإظهار أو إخفاء التفاصيل',
+    spAll:'إظهار كل تفاصيل الحرق',
+    spHide:'إخفاء كل تفاصيل الحرق',
+    hl:['تفاصيل مؤكدة','ملاحظات وتحليلات','نظريات الجمهور (غير رسمية)'],
+    gl:'أرسلوا أعمالكم إلى قناة تيليغرام وسننشرها باسم أصحابها بعد إذنهم الصريح. نحترم حقوق الرسامين ولا يُعرض أي عمل دون موافقة.',
+    jn:'انضم إلى قناة تيليغرام للمشاركة والاقتراحات',
+    ab:'موقع STAR VS FANS هو أرشيف جماهيري مستقل وغير رسمي مخصص لمحبي مسلسل Star vs. the Forces of Evil (نجمة والقوى الشريرة)، ولا يتبع ديزني أو أصحاب الحقوق الرسميين. صُمم ليجمع المعلومات بلغة واضحة ومريحة.',
+    rl:'أبرز العلاقات والصلات',
+    no:'لم نجد شخصية مطابقة لبحثك. جرّب كلمة أخرى أو غيّر التصنيف.',
+    bk:'رجوع',
+    tg:'انضم إلى قناة تيليغرام',
+    td:'قناة تيليغرام هي قلب هذا الأرشيف! شاركنا اقتراحاتك لإضافة شخصيات جديدة، تصحيح معلومة، أو إرسال أعمالك الفنية لنشرها في المعرض باسمك.',
+    factT:'✦ هل تعلم؟ (حقيقة من عالم ميوني)',
+    factBtn:'حقيقة أخرى',
+    showing:'المعروض:',
+    of:'من',
+    meta:['الأصل / النوع','البُعد','السمة / السلاح','أول ظهور'],
+    allS:'كل المواسم',
+    keyEp:'أبرز الحلقات:',
+    galCats:[
+      ['🎨','رسوم رقمية (Digital Art)','لوحات ملونة للشخصيات ومشاهد ميوني والأرض.'],
+      ['✏️','اسكتشات وتخطيطات','رسومات يدوية أولية وتصاميم شخصيات مبتكرة.'],
+      ['✨','تصاميم وتعديلات (Edits)','خلفيات ودمج بصري مستوحى من الأبعاد السحرية.']
+    ],
+    galHow:'كيف تنشر عملك هنا؟',
+    galSteps:'1. تواصل معنا عبر قناة تيليغرام. 2. أرسل العمل مع الاسم أو الحساب الذي تريد ذكره. 3. نضيفه لقسم المعرض مع حفظ كامل حقوقك.',
+    botItems:[
+      ['💡 اقتراح تعديل أو إضافة','هل هناك شخصية أو معلومة تود رؤيتها في الأرشيف؟ أرسلها لنا.'],
+      ['🎨 مشاركة رسم أو تصميم','نرحب بأعمال المعجبين من جميع المستويات مع ذكر اسم المبدع.'],
+      ['🌐 دعم الترجمة','ساعدنا في تحسين الصياغة العربية والإنجليزية والإسبانية.']
+    ],
+    ftNote:'أرشيف جماهيري مستقل وغير رسمي • صُمم بحب لمحبي Star vs. the Forces of Evil',
+    home:'الرئيسية'
+  },
+  en:{
+    d:'ltr',
+    k:'Independent fan archive • 3 languages',
+    h:'A calm journey through the world of Star vs. the Forces of Evil',
+    i:'A clean, organized archive gathering characters, season guides, hidden lore details, and the Starco timeline in one smooth place.',
+    cta1:'Explore Characters',
+    cta2:'Starco Story',
+    stats:[['20+','Detailed profiles'],['4 Seasons','77 eps • 140 segs'],['3 Languages','AR • EN • ES'],['Living Lore','Secrets & theories']],
+    q:'Search by name or bio...',
+    all:'All',
+    c:['Main','Allies','Family','Antagonists'],
+    pv:'Previous',
+    nx:'Next',
+    sp:'Spoiler warning: tap to reveal or hide',
+    spAll:'Reveal all spoilers',
+    spHide:'Hide all spoilers',
+    hl:['Confirmed details','Notes & analysis','Fan theories (unofficial)'],
+    gl:'Send your artwork through our Telegram channel and we will publish it with full credit and explicit permission. Nothing is posted without the creator\'s consent.',
+    jn:'Join the Telegram channel for ideas & fan art',
+    ab:'STAR VS FANS is an independent, unofficial fan archive dedicated to Star vs. the Forces of Evil. It is not affiliated with Disney or the series\' rights holders, and was built to keep lore clear and accessible.',
+    rl:'Key Relationships',
+    no:'No matching character found. Try another keyword or reset the filter.',
+    bk:'Back',
+    tg:'Join Telegram Channel',
+    td:'Our Telegram channel is the community hub of this archive! Suggest new characters, share lore notes, or submit your fan art to be featured with your credit.',
+    factT:'✦ Did you know? (Mewni Lore)',
+    factBtn:'Another fact',
+    showing:'Showing:',
+    of:'of',
+    meta:['Species / Origin','Dimension','Signature Item','First Appearance'],
+    allS:'All Seasons',
+    keyEp:'Notable Episodes:',
+    galCats:[
+      ['🎨','Digital Illustrations','Colorful paintings of characters, Mewni, and Earth scenes.'],
+      ['✏️','Traditional Sketches','Hand-drawn concepts, doodles, and character studies.'],
+      ['✨','Edits & Wallpapers','Visual edits inspired by dimensional scissors and magic.']
+    ],
+    galHow:'How to feature your work?',
+    galSteps:'1. Reach out via Telegram. 2. Send your artwork along with your preferred credit/handle. 3. We add it to the gallery with full attribution.',
+    botItems:[
+      ['💡 Suggest Content','Want a specific episode note or minor character added? Let us know.'],
+      ['🎨 Submit Fan Art','Artists of all skill levels are welcome, always credited properly.'],
+      ['🌐 Translation Help','Help refine Arabic, English, and Spanish phrasing across the archive.']
+    ],
+    ftNote:'Independent unofficial fan archive • Built with care for Star vs. the Forces of Evil fans',
+    home:'Home'
+  },
+  es:{
+    d:'ltr',
+    k:'Archivo de fans independiente • 3 idiomas',
+    h:'Un viaje tranquilo por el mundo de Star vs. las Fuerzas del Mal',
+    i:'Una guía ordenada que reúne personajes, resúmenes de temporadas, detalles ocultos y la historia de Starco en un solo lugar cómodo.',
+    cta1:'Ver Personajes',
+    cta2:'Historia Starco',
+    stats:[['20+','Perfiles detallados'],['4 Temporadas','77 eps • 140 segs'],['3 Idiomas','AR • EN • ES'],['Lore Vivo','Secretos y teorías']],
+    q:'Buscar por nombre o historia...',
+    all:'Todos',
+    c:['Principales','Aliados','Familia','Antagonistas'],
+    pv:'Anterior',
+    nx:'Siguiente',
+    sp:'Aviso de spoiler: toca para ver u ocultar',
+    spAll:'Mostrar todos los spoilers',
+    spHide:'Ocultar todos los spoilers',
+    hl:['Detalles confirmados','Notas y análisis','Teorías de fans (no oficiales)'],
+    gl:'Envía tus obras por el canal de Telegram y las publicaremos con tu nombre y permiso explícito. No se muestra nada sin consentimiento.',
+    jn:'Únete al canal de Telegram para sugerencias y arte',
+    ab:'STAR VS FANS es un proyecto de fans independiente y no oficial dedicado a Star vs. las Fuerzas del Mal, sin afiliación con Disney ni los titulares de los derechos.',
+    rl:'Relaciones Clave',
+    no:'No encontramos ese personaje. Prueba otra palabra o cambia el filtro.',
+    bk:'Atrás',
+    tg:'Unirse al Canal de Telegram',
+    td:'¡El canal de Telegram es el corazón del archivo! Sugiere nuevos personajes, corrige datos o envíanos tu arte para publicarlo con tu crédito.',
+    factT:'✦ ¿Sabías qué? (Lore de Mewni)',
+    factBtn:'Otro dato',
+    showing:'Mostrando:',
+    of:'de',
+    meta:['Origen / Especie','Dimensión','Objeto distintivo','Primera aparición'],
+    allS:'Todas las temporadas',
+    keyEp:'Episodios destacados:',
+    galCats:[
+      ['🎨','Arte Digital','Ilustraciones a color de personajes y escenas de Mewni o la Tierra.'],
+      ['✏️','Bocetos Tradicionales','Dibujos a mano y estudios de personajes.'],
+      ['✨','Edits y Fondos','Composiciones inspiradas en las tijeras dimensionales y la magia.']
+    ],
+    galHow:'¿Cómo publicar tu obra?',
+    galSteps:'1. Escríbenos por el canal de Telegram. 2. Envía tu obra y el nombre con el que deseas crédito. 3. La añadimos respetando todos tus derechos.',
+    botItems:[
+      ['💡 Sugerir mejoras','¿Falta algún dato o personaje secundario? Cuéntanoslo.'],
+      ['🎨 Enviar Fan Art','Aceptamos obras de fans de todos los niveles con crédito completo.'],
+      ['🌐 Ayuda con idiomas','Ayúdanos a pulir los textos en árabe, inglés y español.']
+    ],
+    ftNote:'Archivo de fans independiente y no oficial • Hecho con cariño para la comunidad',
+    home:'Inicio'
+  }
+};
+
+var FACTS = {
+  ar:[
+    'المسلسل من ابتكار دارون نيفسي، وهي أول امرأة تبتكر مسلسل رسوم متحركة لقناة ديزني منذ سنوات طويلة عند عرضه عام 2015.',
+    'علامات الخدود في عائلة باترفلاي ليست للزينة فقط، بل تتوهج عند استخدام السحر؛ وقد ظهرت أهلة على خدي ماركو أيضاً عندما استخدم العصا!',
+    'عنوان الحلقة الأخيرة "Cleaved" يحمل معنيين متعاكسين في الإنجليزية: "انشقّ/انفصل" و"التصق/اتحد"، وهو ما يعكس تدمير السحر ودمج الأرض وميوني.',
+    'قضى ماركو 16 عاماً داخل بُعد هيكابو (Neverzone) للحصول على مقصّه البعدي، ورغم عودته مراهقاً للأرض ظل يحتفظ بمهاراته وخبرته.',
+    'حلوى البودينغ التي يعطيها غلوساريك تحمي الذاكرة من مفعول النسيان داخل عالم السحر (Realm of Magic).'
+  ],
+  en:[
+    'Created by Daron Nefcy, Star vs. the Forces of Evil debuted in January 2015 and ran for 4 seasons until May 2019.',
+    'Butterfly family cheek marks glow with magic use—and Marco even manifested glowing crescent moons on his cheeks when wielding the wand!',
+    'The series finale title "Cleaved" is a contronym meaning both "split apart" and "joined together," reflecting the ending of magic and the merging of Earth and Mewni.',
+    'Marco spent 16 years in Hekapoo\'s Neverzone earning his dimensional scissors, keeping his combat instincts even after returning to Earth as a teenager.',
+    'Glossaryck\'s pudding cups shield memories from the mind-erasing water inside the Realm of Magic.'
+  ],
+  es:[
+    'Creada por Daron Nefcy, la serie se estrenó en enero de 2015 y concluyó en mayo de 2019 tras 4 temporadas.',
+    'Las marcas en las mejillas brillan al canalizar magia; ¡incluso Marco manifestó lunas crecientes al usar la varita real!',
+    'El título final "Cleaved" significa tanto "dividido" como "unido", reflejando el fin de la magia y la fusión entre la Tierra y Mewni.',
+    'Marco pasó 16 años en la dimensión de Hekapoo para ganar sus tijeras dimensionales, conservando su experiencia al volver a la Tierra.',
+    'El pudín de Glossaryck protege los recuerdos frente al agua que borra la memoria en el Reino de la Magia.'
+  ]
+};
+
+var SEASONS = [
+  {
+    id:'s1',
+    ar:{
+      tag:'الموسم 1 • 2015',
+      title:'الوصول إلى الأرض',
+      info:'13 حلقة (24 فقرة) • عُرض من يناير إلى سبتمبر 2015',
+      sum:'تتسلم ستار باترفلاي العصا السحرية في عيد ميلادها الرابع عشر، وبعد فوضى يومها الأول يرسلها والداها إلى الأرض لتتعلّم المسؤولية. تقيم عند عائلة دياز وتصبح صديقة ماركو المقربة بينما تواجه عصابة لودو.',
+      eps:['Star Comes to Earth (البداية)','Blood Moon Ball (حفلة قمر الدم)','Mewberty (مرحلة الميوبرتي)','Storm the Castle (اقتحام القلعة)'],
+      sp:'في نهاية الموسم، يظهر الماكر "توفي" ويجبر ستار على تدمير عصاها بتعويذة الهمس، فتتجدد العصا وهي مشقوقة نصفين بقطعة مفقودة.'
+    },
+    en:{
+      tag:'Season 1 • 2015',
+      title:'Arrival on Earth',
+      info:'13 episodes (24 segments) • Jan – Sep 2015',
+      sum:'On her 14th birthday, Star receives the Royal Magic Wand. After causing chaos, her parents send her to Earth to stay with the Diaz family, where she befriends Marco and fends off Ludo\'s monster raids.',
+      eps:['Star Comes to Earth','Blood Moon Ball','Mewberty','Storm the Castle'],
+      sp:'In the finale, the cunning Toffee forces Star to cast the Whispering Spell on her wand, shattering it and leaving half of the crystal missing.'
+    },
+    es:{
+      tag:'Temporada 1 • 2015',
+      title:'Llegada a la Tierra',
+      info:'13 episodios (24 segmentos) • Ene – Sep 2015',
+      sum:'Al cumplir 14 años, Star recibe la varita mágica real y es enviada a la Tierra para vivir con la familia Díaz. Allí forja su amistad con Marco mientras enfrenta a Ludo.',
+      eps:['Star Comes to Earth','Blood Moon Ball','Mewberty','Storm the Castle'],
+      sp:'Al final de la temporada, Toffee obliga a Star a usar el Hechizo Susurrante, rompiendo la varita en dos mitades.'
+    }
+  },
+  {
+    id:'s2',
+    ar:{
+      tag:'الموسم 2 • 2016–2017',
+      title:'الشقوق السحرية واتساع الأبعاد',
+      info:'22 حلقة (41 فقرة) • يوليو 2016 – فبراير 2017',
+      sum:'تتعلّم ستار أن السحر يغوص أعمق من مجرد تعاويذ ملونة، بينما يحاول لودو النجاة بمفرده ويعثر على النصف المفقود من العصا. تزداد تعقيدات حياة ماركو المدرسية ومشاعر ستار الخفية.',
+      eps:['My New Wand! (عصاي الجديدة)','Bon Bon the Birthday Clown (منتصف الموسم)','Running with Scissors (الركض بالمقص)','Starcrushed (تحطم ستار)'],
+      sp:'يستولي توفي على جسد لودو ويقتل أعضاء من اللجنة السحرية العليا، فتضطر ستار للاعتراف بمشاعرها لماركو والهرب فجأة من الأرض إلى ميوني.'
+    },
+    en:{
+      tag:'Season 2 • 2016–2017',
+      title:'Cracks in Magic & Wider Worlds',
+      info:'22 episodes (41 segments) • Jul 2016 – Feb 2017',
+      sum:'Star discovers deeper mysteries within magic and her spellbook while Ludo survives in the wild and finds the missing wand fragment. Meanwhile, Star\'s hidden feelings for Marco clash with his crush on Jackie.',
+      eps:['My New Wand!','Bon Bon the Birthday Clown','Running with Scissors','Starcrushed'],
+      sp:'Toffee possesses Ludo and drains the Magic High Commission, forcing Star to confess her feelings to Marco and flee back to Mewni.'
+    },
+    es:{
+      tag:'Temporada 2 • 2016–2017',
+      title:'Grietas mágicas y nuevos mundos',
+      info:'22 episodios (41 segmentos) • Jul 2016 – Feb 2017',
+      sum:'Star descubre secretos profundos del Libro de Hechizos mientras Ludo encuentra el fragmento perdido de la varita. Los sentimientos de Star por Marco comienzan a pesar.',
+      eps:['My New Wand!','Bon Bon the Birthday Clown','Running with Scissors','Starcrushed'],
+      sp:'Toffee posee a Ludo y debilita a la Alta Comisión de Magia; Star confiesa sus sentimientos a Marco y huye a Mewni.'
+    }
+  },
+  {
+    id:'s3',
+    ar:{
+      tag:'الموسم 3 • 2017–2018',
+      title:'معركة ميوني وإرث إكليبسا',
+      info:'21 حلقة (38 فقرة) • يوليو 2017 – أبريل 2018',
+      sum:'تنتقل الأحداث بشكل رئيسي إلى مملكة ميوني بعد "معركة ميوني". تتحرر الملكة إكليبسا من الكريستال وتنكشف أسرار مظلمة حول تاريخ السلالة الحاكمة، والوحوش، وميتيورا.',
+      eps:['The Battle for Mewni (معركة ميوني)','Monster Bash (حفل الوحوش)','Booth Buddies (رفاق كشك الصور)','Divide / Conquer (انقسام وغزو)'],
+      sp:'يتبيّن أن الآنسة هاينس هي ميتيورا، ابنة إكليبسا الشرعية والوريثة الحقيقية للعرش، وبعد معركة مدمرة تسلم ستار العصا لإكليبسا لتعيد الحق لأهله.'
+    },
+    en:{
+      tag:'Season 3 • 2017–2018',
+      title:'The Battle for Mewni & Eclipsa\'s Past',
+      info:'21 episodes (38 segments) • Jul 2017 – Apr 2018',
+      sum:'The story shifts largely to Mewni after "The Battle for Mewni." Queen Eclipsa is freed from her crystal, unraveling centuries of hidden royal history, monster oppression, and the truth behind Meteora.',
+      eps:['The Battle for Mewni','Monster Bash','Booth Buddies','Divide & Conquer'],
+      sp:'Miss Heinous is revealed to be Meteora, Eclipsa\'s half-monster daughter and the rightful heir. After stopping her rampage, Star returns the wand to Eclipsa.'
+    },
+    es:{
+      tag:'Temporada 3 • 2017–2018',
+      title:'La batalla por Mewni y el legado de Eclipsa',
+      info:'21 episodios (38 segmentos) • Jul 2017 – Abr 2018',
+      sum:'La trama se traslada a Mewni. Eclipsa es liberada de su cristal y salen a la luz secretos ocultos de la familia real, los monstruos y la verdad sobre Meteora.',
+      eps:['The Battle for Mewni','Monster Bash','Booth Buddies','Divide & Conquer'],
+      sp:'Se descubre que la Srta. Heinous es Meteora, la verdadera heredera del trono. Tras la batalla, Star entrega la varita a Eclipsa.'
+    }
+  },
+  {
+    id:'s4',
+    ar:{
+      tag:'الموسم 4 • 2019',
+      title:'التعايش وفجر بلا سحر',
+      info:'21 حلقة (37 فقرة) • مارس – مايو 2019',
+      sum:'تحاول إكليبسا بناء سلام حقيقي بين الميومانيين والوحوش بينما تعمل ستار وماركو معاً لإعادة الاستقرار. لكن تعصّب مينا لوفبيري وجيش السولاريان يهدد المملكة بأكملها.',
+      eps:['Curse of the Blood Moon (لعنة قمر الدم)','Cornonation (التتويج)','Here to Help (هنا للمساعدة)','Cleaved (الحلقة الأخيرة)'],
+      sp:'تقتنع ستار بأن السحر نفسه هو مصدر المآسي والتمييز، فتتحد مع ماركو وإكليبسا ومون لتدمير السحر كلياً، ما يؤدي في النهاية إلى اندماج الأرض وميوني معاً.'
+    },
+    en:{
+      tag:'Season 4 • 2019',
+      title:'Coexistence & A Magicless Dawn',
+      info:'21 episodes (37 segments) • Mar – May 2019',
+      sum:'Eclipsa strives to unite Mewmans and monsters with Star and Marco\'s help, while Mina Loveberry revives the ancient Solarian threat, pushing Mewni to the brink of war.',
+      eps:['Curse of the Blood Moon','Cornonation','Here to Help','Cleaved'],
+      sp:'Believing magic perpetuates endless conflict, Star—joined by Marco, Moon, and Eclipsa—destroys all magic, resulting in Earth and Mewni cleaving together into one world.'
+    },
+    es:{
+      tag:'Temporada 4 • 2019',
+      title:'Convivencia y un nuevo mundo',
+      info:'21 episodios (37 segmentos) • Mar – May 2019',
+      sum:'Eclipsa intenta unir a mewmanos y monstruos junto a Star y Marco, mientras Mina Loveberry desata la amenaza solariana sobre el reino.',
+      eps:['Curse of the Blood Moon','Cornonation','Here to Help','Cleaved'],
+      sp:'Star concluye que la magia alimenta el conflicto y, junto a Marco, Moon y Eclipsa, la destruye por completo, fusionando la Tierra y Mewni.'
+    }
+  }
+];
+
+var HIDDEN = [
+  {
+    cat:0,
+    ar:{t:'تحوّلات العصا السحرية حسب حاملها',b:'العصا السحرية الملكية تتغيّر هندسياً لتعكس نفسية وشخصية حاملها: عصا ستار بدأت بأجنحة بيضاء وقلب، ثم تحولت عند انقسامها، بينما أخذت لدى ماركو طابعاً داكناً بأجنحة خفاش وهلال، ولدى إكليبسا شكل مظلة ملكية داكنة.'},
+    en:{t:'The Wand Reflects Its Wielder',b:'The Royal Magic Wand reshapes itself to mirror its holder: Star\'s wand evolved with her growth, Ludo\'s formed around a skull/claw, Marco\'s featured bat wings and crescent moons, and Eclipsa\'s became an ornate dark parasol.'},
+    es:{t:'La varita refleja a su portador',b:'La varita cambia de forma según quien la sostenga: la de Star evoluciona con ella, la de Marco mostró alas de murciélago y lunas, y la de Eclipsa adoptó forma de sombrilla.'}
+  },
+  {
+    cat:0,
+    ar:{t:'أهلة ماركو وعلامات الخدود',b:'في حلقة "Deep Dive" عندما أمسك ماركو بعصا ستار السحرية، توهجت على خديه علامتا هلال، وهو دليل مؤكد على أن السحر قادر على الوسم حتى على البشر من خارج ميوني عند التفاعل القوي معه.'},
+    en:{t:'Marco\'s Crescent Cheek Marks',b:'In "Deep Dive," when Marco wields Star\'s wand to rescue her, glowing crescent moons appear on his cheeks—confirming humans can resonate with Mewni magic directly.'},
+    es:{t:'Las lunas en las mejillas de Marco',b:'En "Deep Dive", al usar la varita para rescatar a Star, aparecen lunas brillantes en las mejillas de Marco, probando su sintonía con la magia.'}
+  },
+  {
+    cat:0,
+    ar:{t:'المعنى المزدوج لكلمة "Cleaved"',b:'حذّر غلوساريك في كتاب التعاويذ من أن التعويذة تشق السحر ("Cleave"). في الإنجليزية تعني الكلمة الانفصال والالتحام معاً، وهو ما حدث حرفياً بدمج بُعدي الأرض وميوني في نهاية المسلسل.'},
+    en:{t:'The Double Meaning of "Cleaved"',b:'In English, "cleave" means both to split apart and to cling together. Glossaryck\'s Whispering Spell ("cleave the stone") foreshadowed both breaking magic and fusing Earth with Mewni.'},
+    es:{t:'El doble significado de "Cleaved"',b:'En inglés, "cleave" significa tanto separar como unir. El hechizo anticipaba así el fin de la magia y la unión de ambos mundos.'}
+  },
+  {
+    cat:1,
+    ar:{t:'ملابس ستار كمرآة لنضجها',b:'في الموسم الأول ترتدي ستار فساتين زاهية مليئة بالوحوش الكرتونية والقرون؛ ومع انتقالها لمسؤوليات ميوني في الموسمين الثالث والرابع، تصبح ألوانها أهدأ وأكثر جدية واتزاناً.'},
+    en:{t:'Star\'s Wardrobe Mirrors Her Growth',b:'Early outfits feature loud neon patterns and playful monsters; by Seasons 3 and 4, as Star takes on royal diplomacy and hard choices, her clothing shifts toward calmer, structured tones.'},
+    es:{t:'El vestuario de Star refleja su madurez',b:'Sus primeros trajes son muy coloridos y caóticos; en las últimas temporadas pasan a diseños más sobrios acordes con sus responsabilidades reales.'}
+  },
+  {
+    cat:1,
+    ar:{t:'تضاد النبوءات والإرادة الحرة',b:'تكرر في المسلسل موضوع "المكتوب في النسيج الملكي" ولعنة قمر الدم، لكن الشخصيات الرئيسية تثبت دائماً أن الاختيار الواعي—وليس اللعنات أو السجلات—هو ما يحدد مصيرها.'},
+    en:{t:'Tapestries vs. Free Will',b:'From the Butterfly Castle tapestries to the Blood Moon curse, the show repeatedly questions destiny—ultimately affirming that deliberate human choice outweighs magical fate.'},
+    es:{t:'Tapices frente al libre albedrío',b:'Desde los tapices reales hasta la Luna de Sangre, la serie contrasta el destino mágico con las decisiones personales.'}
+  },
+  {
+    cat:2,
+    ar:{t:'أصل الميومانيين الأوائل من الأرض؟',b:'تلمّح حكاية الملكة الأولى (التي ظهرت في بئر السحر بعينين فارغتين وفقدت ذاكرتها) إلى أن أوائل سكان ميوني ربما كانوا بشراً عاديين من الأرض تاهوا عبر عالم السحر قديماً، مما يفسر تشابههم التام مع البشر.'},
+    en:{t:'Were the First Mewmans From Earth?',b:'The story of Mewni\'s very first queen—who stumbled out of the Realm of Magic with lost memories—suggests early Mewmans may have been ancient Earth humans who crossed through the magic well.'},
+    es:{t:'¿Venían de la Tierra los primeros mewmanos?',b:'La historia de la primera reina sugiere que los antiguos habitantes de Mewni pudieron ser humanos de la Tierra que cruzaron por el pozo mágico.'}
+  },
+  {
+    cat:2,
+    ar:{t:'مصير غلوساريك واللجنة السحرية',b:'يتساءل الجمهور إن كان غلوساريك قد مات حقاً بتدمير السحر أم أنه مجرد "استراح" في مكان خارج الزمن، خاصة أنه بدا راضياً تماماً عن قرار ستار قائلاً إن القبطان الجيد يغرق مع سفينته.'},
+    en:{t:'The Fate of Glossaryck',b:'Many fans debate whether Glossaryck truly ceased to exist or simply returned to cosmic rest, given how calmly he accepted the end of magic: "A good captain always goes down with his ship."'},
+    es:{t:'El destino de Glossaryck',b:'Muchos fans debaten si Glossaryck desapareció por completo o simplemente descansó, ya que aceptó el fin de la magia con total serenidad.'}
+  }
+];
+
+var STARCO = {
+  ar:{
+    intro:'لم تبدأ علاقة ستار وماركو كقصة حب جاهزة، بل تأسست عبر أربعة مواسم من الصداقة الصادقة، والمواقف اليومية، ومواجهة الأخطار معاً—ما جعلها المحور العاطفي الأهم في المسلسل.',
+    steps:[
+      {s:'الموسم 1 • البداية',t:'صداقة متناقضة يكمل بعضها بعضاً',d:'يندفع حماس ستار بينما يحافظ ماركو على التوازن والأمان. في "Blood Moon Ball" يربط ضوء قمر الدم روحيهما أثناء الرقص، لكن علاقتهما تظل صداقة متينة.',sp:''},
+      {s:'الموسم 2 • الاعتراف الخفي',t:'اختبار الصدق والغيرة الصامتة',d:'تبدأ مشاعر ستار بالوضوح في حلقات مثل "Sleepover" و"Bon Bon the Birthday Clown" حين يواعد ماركو جاكي. وتنتهي الموسم باعتراف ستار أمام الجميع قبل رحيلها المفاجئ.',sp:'في "Starcrushed"، تقول ستار لماركو إنها معجبة به لأنها تظن أنها لن تراه مجدداً.'},
+      {s:'الموسم 3 • القُرب المتبادل',t:'لحظة كشك الصور ووعي ماركو',d:'يلحق ماركو بستار إلى ميوني ليصبح حارسها الشخصي. ورغم عودة ستار مؤقتاً لتوم، تتسارع مشاعر ماركو ويدرك عمق ارتباطه بها.',sp:'في "Booth Buddies"، يلتقطان صوراً تحت ضغط القفل السحري ويعترفان بأن علاقتهما تغيرت بالفعل.'},
+      {s:'الموسم 4 • التحرر والاختيار',t:'كسر اللعنة واختيار الحب بلا سحر',d:'يقرر الاثنان كسر لعنة قمر الدم للتأكد من أن مشاعرهما حقيقية وليست سحراً مفروضاً—وعندما تزول اللعنة، تبقى المشاعر كما هي.',sp:'في "Here to Help" و"Cleaved"، يصبحان معاً باختيارهما الكامل، ومع دمج الأرض وميوني في النهاية يجتمعان أخيراً في عالم واحد.'}
+    ]
+  },
+  en:{
+    intro:'Star and Marco\'s bond never started as an instant romance—it grew over four seasons of genuine friendship, everyday trust, and shared adventures, becoming the emotional core of the series.',
+    steps:[
+      {s:'Season 1 • Foundation',t:'Opposites Who Balance Each Other',d:'Star\'s boundless energy meets Marco\'s careful heart. During "Blood Moon Ball," the Blood Moon binds their souls in dance, though they remain best friends.',sp:''},
+      {s:'Season 2 • Unspoken Feelings',t:'Truth Games & Quiet Heartache',d:'Star\'s deeper feelings surface in "Sleepover" and "Bon Bon the Birthday Clown" while Marco dates Jackie, culminating in an emotional finale.',sp:'In "Starcrushed," Star confesses she has a crush on Marco right before leaving Earth.'},
+      {s:'Season 3 • Mutual Realization',t:'Squire Duties & The Photo Booth',d:'Marco moves to Mewni to stand beside Star as her squire. Even while Star tries dating Tom again, Marco realizes his own feelings run much deeper.',sp:'In "Booth Buddies," trapped in a magic photo booth, they share a kiss that forces both to face how things have changed.'},
+      {s:'Season 4 • True Choice',t:'Breaking the Curse, Choosing Each Other',d:'To make sure their feelings aren\'t forced by magic, they sever the Blood Moon curse—only to discover their love remains completely real.',sp:'In "Here to Help" and "Cleaved," they become an official couple by choice, and as Earth and Mewni merge, they run toward each other in the final scene.'}
+    ]
+  },
+  es:{
+    intro:'La relación de Star y Marco no nació como un romance repentino, sino tras cuatro temporadas de amistad leal, confianza diaria y aventuras compartidas.',
+    steps:[
+      {s:'Temporada 1 • Base',t:'Polos opuestos en equilibrio',d:'La energía de Star se equilibra con la prudencia de Marco. En "Blood Moon Ball" la Luna de Sangre une sus almas, aunque siguen siendo mejores amigos.',sp:''},
+      {s:'Temporada 2 • Sentimientos ocultos',t:'Verdades y silencios',d:'Los sentimientos de Star salen a flote en "Sleepover" y "Bon Bon the Birthday Clown" mientras Marco sale con Jackie.',sp:'En "Starcrushed", Star confiesa que está enamorada de Marco antes de marcharse de la Tierra.'},
+      {s:'Temporada 3 • Cercanía mutua',t:'Escudero en Mewni y la cabina de fotos',d:'Marco viaja a Mewni para apoyar a Star. Aunque ella vuelve con Tom temporalmente, Marco comprende lo que siente.',sp:'En "Booth Buddies", atrapados en la cabina mágica, comparten un beso que cambia todo.'},
+      {s:'Temporada 4 • Elección real',t:'Romper la maldición y elegirse sin magia',d:'Rompen el vínculo de la Luna de Sangre para comprobar si su amor es genuino—y descubren que lo es sin ayuda de la magia.',sp:'En "Here to Help" y "Cleaved" confirman su relación libremente y se reencuentran al unirse la Tierra y Mewni.'}
+    ]
+  }
+};
+
+// قائمة الشخصيات (20 شخصية كاملة)
+// [id, cat(0:Main,1:Allies,2:Family,3:Antagonists), [ar,en,es], [bioAr,bioEn,bioEs], [relations], [arMeta,enMeta,esMeta], glyphColor, symbol]
+var C = [
+  ['star',0,['ستار باترفلاي','Star Butterfly','Star Butterfly'],
+    [
+      ['ستار باترفلاي أميرة مملكة ميوني، يؤدي صوتها في النسخة الإنجليزية إيدن شير. ترسلها أسرتها إلى الأرض في سن الرابعة عشرة لتتعلّم ضبط السحر بعد أن كادت تُحرق القلعة يوم استلامها العصا.',
+       'تتميّز بطاقتها العالية وقلبها الكبير واندفاعها نحو المغامرة. ترافق صديقها المقرب ماركو عبر الأبعاد باستخدام المقص السحري، بينما تحمي عصاها من لودو وتوفي.',
+       'مع تقدّم الأحداث، تتحوّل من أميرة متمرّدة إلى قائدة شجاعة تواجه أسرار عائلتها المظلمة وتدافع عن حقوق الوحوش وتغيّر مصير السحر إلى الأبد.'],
+      ['Star Butterfly is a princess from the dimension of Mewni, voiced by Eden Sher. Her parents send her to Earth on her 14th birthday so she can learn to wield the Royal Magic Wand safely.',
+       'Known for her boundless optimism, creativity, and fierce loyalty, she travels across dimensions with her best friend Marco while defending her wand from villains like Ludo and Toffee.',
+       'Across the series, Star matures from a carefree adventurer into a compassionate leader who confronts her kingdom\'s hidden history and reshapes magic forever.'],
+      ['Star Butterfly es una princesa de Mewni con la voz de Eden Sher. Sus padres la envían a la Tierra tras recibir la varita mágica real para que aprenda a controlarla.',
+       'Destaca por su optimismo, valentía y espíritu aventurero. Viaja entre dimensiones junto a Marco mientras protege la varita de Ludo y Toffee.',
+       'Con el avance de la serie, pasa de ser una joven impulsiva a una líder decidida a cambiar la historia de Mewni.' ]
+    ],
+    ['marco','moon','river','tom','pony','eclipsa'],
+    [['ميومانية / أميرة','ميوني والأرض','العصا السحرية','Star Comes to Earth'],['Mewman / Princess','Mewni & Earth','Royal Magic Wand','Star Comes to Earth'],['Mewmana / Princesa','Mewni y Tierra','Varita Mágica','Star Comes to Earth']],
+    '#8AD9EE','♥'
+  ],
+  ['marco',0,['ماركو دياز','Marco Diaz','Marco Díaz'],
+    [
+      ['ماركو دياز فتى أرضي يستضيف ستار في بيت عائلته ويصبح أقرب أصدقائها. اشتُهر في البداية بلقب "الفتى الحذِر"، لكنه يمتلك شجاعة استثنائية ومهارة عالية في الكاراتيه.',
+       'يرتدي سترته الحمراء الشهيرة ويكمّل اندفاع ستار بتفكيره الهادئ في العواقب. خاض مغامرات خطرة وقضى ستة عشر عاماً في بُعد هيكابو ليكسب مقصه البعدي الخاص.',
+       'تحوّل لاحقاً إلى فارس وحارس مخلص لستار في ميوني، ونمت صداقتهما العميقة عبر المواسم لتصبح قصة الحب الأساسية في المسلسل.'],
+      ['Marco Diaz is an Earth teenager who hosts Star at his family\'s home and becomes her closest companion. Once known as the "safe kid," he pairs caution with remarkable courage and karate skill.',
+       'Famous for his red hoodie, he balances Star\'s wild energy with level-headed care. He even spent 16 years in Hekapoo\'s dimension to earn his own dimensional scissors.',
+       'He later becomes Star\'s loyal squire on Mewni, and their deep friendship evolves into the heartfelt core romance of the story.'],
+      ['Marco Díaz es un chico de la Tierra que acoge a Star en su casa y se convierte en su mejor amigo. Aunque parecía cauteloso, posee gran valentía y dominio del karate.',
+       'Reconocible por su sudadera roja, equilibra la energía de Star y llegó a pasar 16 años en la dimensión de Hekapoo para conseguir sus propias tijeras.',
+       'Más tarde se convierte en el escudero fiel de Star en Mewni y su amistad crece hasta convertirse en el corazón de la serie.']
+    ],
+    ['star','janna','tom','jackie','rafael','angie'],
+    [['بشري','الأرض','السترة الحمراء والمقص','Star Comes to Earth'],['Human','Earth','Red Hoodie & Scissors','Star Comes to Earth'],['Humano','Tierra','Sudadera roja y tijeras','Star Comes to Earth']],
+    '#E9B1A3','🌙'
+  ],
+  ['tom',1,['توم لوسيتور','Tom Lucitor','Tom Lucitor'],
+    [
+      ['توم هو أمير العالم السفلي، نصف شيطان ونصف ميوماني، يتمتع بقدرات نارية قوية وثلاث أعين. ظهر في البداية كحبيب سابق غيور ومندفع يغضب بسرعة.',
+       'لكنه يخوض رحلة نضج واضحة عبر المواسم؛ فيتعلّم التحكم في غضبه، ويبني صداقة طريفة وصادقة مع ماركو، ويقف بجانب ستار في أصعب المعارك، مختاراً في النهاية ما يسعدهما معاً.'],
+      ['Tom is the half-demon, half-Mewman prince of the Underworld, wielding fiery magic and struggling early on with a fierce temper and jealousy as Star\'s ex-boyfriend.',
+       'Over the seasons, he genuinely grows—learning anger management, forming an unlikely bromance with Marco, and maturing into a loyal, selfless friend.'],
+      ['Tom es el príncipe del Inframundo, mitad demonio y mitad mewmano. Al principio tenía mal carácter y celos como exnovio de Star.',
+       'Con el tiempo madura mucho, aprende a controlar su ira, se vuelve gran amigo de Marco y apoya a Star en los momentos más difíciles.']
+    ],
+    ['star','marco'],
+    [['نصف شيطان / أمير','العالم السفلي','سحر النار','Blood Moon Ball'],['Half-Demon / Prince','Underworld','Pyrokinesis','Blood Moon Ball'],['Mitad demonio','Inframundo','Fuego mágico','Blood Moon Ball']],
+    '#E97B6B','🔥'
+  ],
+  ['ludo',3,['لودو أفاريوس','Ludo Avarius','Ludo Avarius'],
+    [
+      ['مخلوق يشبه الطيور وقائد جيش وحوش مرتبك يسعى لسرقة عصا ستار في الموسم الأول. يبدو في البداية شريراً كوميدياً ضعيف البنية أمام قوة ستار.',
+       'لاحقاً يكشف المسلسل مأساة عائلته وقسوة والده عليه، ويتحول في الموسم الثاني إلى ناجٍ وحيد يكسب ثقة النسر والعنكبوت ويجد نصف العصا المفقود—قبل أن يستغله توفي ويتعلّم لودو لاحقاً كيف يتصالح مع نفسه.'],
+      ['A small bird-like monster from the Avarius family who spends Season 1 leading goofy raids to steal Star\'s wand.',
+       'Beneath the comedy lies a harsh family history. In Season 2 he survives in the wild, tames a giant spider and eagle, and finds the wand\'s missing half before ultimately finding peace away from obsession.'],
+      ['Un pequeño monstruo con aspecto de ave que intenta robar la varita de Star durante la primera temporada.',
+       'Tras su lado cómico esconde una infancia difícil; en la segunda temporada sobrevive en la naturaleza y encuentra la mitad perdida de la varita antes de hallar su propia paz.']
+    ],
+    ['star','toffee','buff'],
+    [['وحش / عائلة أفاريوس','ميوني','عصا يد الوحش','Star Comes to Earth'],['Monster / Avarius','Mewni','Monster-Claw Wand','Star Comes to Earth'],['Monstruo / Avarius','Mewni','Varita de garra','Star Comes to Earth']],
+    '#A8D695','🦅'
+  ],
+  ['moon',2,['الملكة مون باترفلاي','Queen Moon Butterfly','Reina Moon Butterfly'],
+    [
+      ['والدة ستار وملكة ميوني الحازمة. اشتهرت في شبابها بلقب "مون التي لا تُقهر" بعد أن واجهت توفي وجيشه وحدها إثر مقتل والدتها الملكة كوميت.',
+       'تحمل عبء المملكة والتقاليد لسنوات طويلة، وتبدو صارمة أحياناً بدافع الخوف على ستار، لكنها في المواسم الأخيرة تخوض صراعات أخلاقية صعبة بسبب تحيزها القديم ضد الوحوش وإكليبسا.'],
+      ['Star\'s mother and the disciplined Queen of Mewni. Known in her youth as "Moon the Undaunted," she confronted Toffee alone after her mother Comet was assassinated.',
+       'Driven by duty and fear for her daughter\'s safety, she balances strict royal tradition with maternal love, though her mistrust of monsters leads to major conflict in the final season.'],
+      ['Madre de Star y disciplinada reina de Mewni. En su juventud fue llamada "Moon la Intrépida" tras enfrentar a Toffee luego de la muerte de su madre.',
+       'Cargada de deberes reales, actúa con firmeza por proteger a Star, aunque su desconfianza hacia los monstruos genera grandes conflictos al final.']
+    ],
+    ['star','river','eclipsa','toffee'],
+    [['ميومانية / ملكة','ميوني','علامات المعين','Star Comes to Earth'],['Mewman / Queen','Mewni','Diamond Cheek Marks','Star Comes to Earth'],['Mewmana / Reina','Mewni','Rombos en mejillas','Star Comes to Earth']],
+    '#A9C3E6','♦'
+  ],
+  ['eclipsa',3,['إكليبسا باترفلاي','Eclipsa Butterfly','Eclipsa Butterfly'],
+    [
+      ['ملكة قديمة من عائلة باترفلاي لُقبت بـ"ملكة الظلام" وحُبست في الكريستال لثلاثمائة عام لأنها تركت العرش وتزوجت من الوحش غلوبغور وألّفت تعاويذ محظورة.',
+       'عند تحررها، يكتشف الجمهور أنها ليست شريرة كما صورتها كتب التاريخ الميومانية، بل أم عطوفة وعفوية تحب الشوكولاتة وتبحث فقط عن لمّ شمل عائلتها وتحقيق العدالة للوحوش.'],
+      ['Known in Mewni history as the "Queen of Darkness," Eclipsa was crystallized for 300 years after leaving the throne to marry the monster Globgor and creating dark spells.',
+       'Once freed, she turns out to be witty, empathetic, and unconventional—far from a villain—seeking only to reunite with her family and build peace for monsters.'],
+      ['Conocida como la "Reina de la Oscuridad", fue cristalizada durante 300 años por casarse con el monstruo Globgor y estudiar magia oscura.',
+       'Al ser liberada, demuestra ser ingeniosa y cariñosa, deseando solo reunir a su familia y dar justicia a los monstruos.']
+    ],
+    ['meteora','globgor','moon','star'],
+    [['ميومانية / ملكة','ميوني','مظلة العصا السحرية','Crystal Clear'],['Mewman / Queen','Mewni','Parasol Wand','Crystal Clear'],['Mewmana / Reina','Mewni','Varita sombrilla','Crystal Clear']],
+    '#D59CEB','♠'
+  ],
+  ['glossaryck',1,['غلوساريك','Glossaryck','Glossaryck'],
+    [
+      ['كائن سحري عتيق وغريب الأطوار أبدعه السحر ليحفظ كتاب التعاويذ الملكي ويرشد أميرات باترفلاي عبر الأجيال. يتكلم غالباً بالألغاز ويفضّل تناول البودينغ على الإجابات المباشرة.',
+       'رغم تصرفاته الكسولة والمستفزة أحياناً، يمتلك فهماً عميقاً لمسار الزمن والسحر، ويدفع ستار بطرق غير متوقعة لتكتشف قوتها الحقيقية بنفسها.'],
+      ['An ancient, eccentric magical entity created to guard the Book of Spells and guide Butterfly princesses. He speaks in riddles and loves pudding more than giving straight answers.',
+       'Though seemingly aloof, Glossaryck understands magic\'s true nature across time and nudges Star to discover her own strength.'],
+      ['Un ser mágico antiguo y excéntrico encargado del Libro de Hechizos. Habla con acertijos y adora el pudín.',
+       'Aunque parece despreocupado, conoce los secretos más profundos de la magia y guía a Star a su manera.']
+    ],
+    ['star','hekapoo','eclipsa','moon'],
+    [['كائن سحري','كتاب التعاويذ / عالم السحر','البودينغ والكتاب','Mewberty'],['Magical Being','Book of Spells','Pudding & Spellbook','Mewberty'],['Ser mágico','Libro de Hechizos','Pudín y libro','Mewberty']],
+    '#F2CF6E','👁'
+  ],
+  ['janna',1,['جانا أوردونيا','Janna Ordonia','Janna Ordonia'],
+    [
+      ['زميلة ماركو في المدرسة الأرضية وأكثر شخصياتها غرابة؛ تهوى السحر الأسود والأشباح والمقالب، وتعرف كل أسرار ماركو وحتى معلومات محفظته بطريقة ساخرة وغامضة.',
+       'مع تطور الأحداث تصبح حليفة وفية لستار وماركو وترافقهما إلى ميوني في المواسم الأخيرة بجرأة لا تخشى أي وحش أو خطر.'],
+      ['Marco\'s deadpan classmate obsessed with the occult, hypnosis, and teasing Marco by mysteriously knowing his passwords and secrets.',
+       'Over time she becomes a fearless, loyal ally who even joins Star and Marco during Mewni\'s biggest crises without ever losing her cool.'],
+      ['Compañera de clase de Marco, amante de lo oculto y las bromas. Siempre parece saber los secretos de Marco.',
+       'Con el tiempo se vuelve una aliada intrépida y leal que acompaña a Star y Marco incluso en los conflictos de Mewni.']
+    ],
+    ['marco','star','jackie'],
+    [['بشرية','الأرض','القبعة الخضراء والخدع','Mewberty'],['Human','Earth','Green Beanie & Pranks','Mewberty'],['Humana','Tierra','Gorro verde y trucos','Mewberty']],
+    '#7FD1AE','🦇'
+  ],
+  ['river',2,['الملك ريفر','King River','Rey River'],
+    [
+      ['والد ستار وملك ميوني من عائلة جوهانسن. يجمع بين البساطة المبهجة وحب الصيد والمغامرة في الغابات، ويمثل الجانب المرح والدافئ في القصر الملكي مقارنة بجدية الملكة مون.',
+       'ورغم سذاجته أحياناً، يقف بشجاعة مذهلة للدفاع عن عائلته ومملكته عندما يشتد الخطر.'],
+      ['Star\'s father from House Johansen and King of Mewni. Boisterous, warm-hearted, and happiest camping or wrestling wild beasts, he brings humor and warmth beside Queen Moon\'s formality.',
+       'Despite his goofy side, he proves fiercely brave whenever his family or kingdom is in danger.'],
+      ['Padre de Star y rey de Mewni. Alegre y amante de la aventura en la naturaleza, aporta calidez y humor junto a la reina Moon.',
+       'Aunque suele ser despistado, demuestra gran valentía para defender a su familia.']
+    ],
+    ['star','moon'],
+    [['ميوماني / جوهانسن','ميوني','التاج وروح المغامرة','Star Comes to Earth'],['Mewman / Johansen','Mewni','Crown & Wild Spirit','Star Comes to Earth'],['Mewmano / Johansen','Mewni','Corona y espíritu libre','Star Comes to Earth']],
+    '#F5B971','👑'
+  ],
+  ['toffee',3,['توفي','Toffee','Toffee'],
+    [
+      ['سحلية ماكرة من عرق السيبتارسيان الخالدين، وهو أخطر خصوم المسلسل وأكثرهم هدوءاً وذكاءً. يرتدي بدلة رسمية أنيقة ويحرك الأحداث من خلف الستار دون صخب.',
+       'يكره السحر الميوماني بعمق بسبب حروب الماضي وفقدانه أحد أصابعه أمام الملكة مون الشابة، فخطط بصبر لسنوات طويلة لتسميم السحر من داخله عبر استغلال لودو والعصا.'],
+      ['A calculating Septarian lizard with regenerative immortality and the series\' sharpest strategist. Always composed in a suit, he manipulates events quietly from the shadows.',
+       'Driven by a bitter history with Mewni\'s magic and a missing finger severed by young Moon, he patiently orchestrates a plot to corrupt magic from within.'],
+      ['Un astuto reptil septariano con regeneración inmortal y el antagonista más frío y estratega de la serie.',
+       'Movido por su pasado con la reina Moon y la magia de Mewni, planea durante años corromper el Reino de la Magia desde adentro.']
+    ],
+    ['ludo','moon','star'],
+    [['سيبتارسيان','ميوني','البدلة الرسمية والذكاء','Fortune Cookies'],['Septarian','Mewni','Suit & Strategy','Fortune Cookies'],['Septariano','Mewni','Traje y estrategia','Fortune Cookies']],
+    '#9AB8A2','🦎'
+  ],
+  ['hekapoo',1,['هيكابو','Hekapoo','Hekapoo'],
+    [
+      ['إحدى أعضاء اللجنة السحرية العليا وصانعة جميع المقصات البعدية في الكون. تتميز بشعلتها العائمة فوق رأسها وقدرتها على التكاثر إلى آلاف النسخ عند القتال.',
+       'جمعتها بماركو علاقة احترام ومغامرة قوية أثناء مطاردته لها لستة عشر عاماً، وفي النهاية كانت من الأعضاء القلائل الذين أدركوا أن عصر اللجنة قد انتهى، فساعدت ستار على فتح البوابات رغم علمها بثمن ذلك.'],
+      ['A member of the Magic High Commission and the forger of every pair of dimensional scissors. Distinguished by the floating flame above her head and ability to multiply infinitely.',
+       'She formed a close bond with Marco during his 16-year trial in her dimension, and in the finale she chooses to help Star reopen the portals despite knowing the cost.'],
+      ['Miembro de la Alta Comisión de Magia y creadora de las tijeras dimensionales, capaz de multiplicarse en copias.',
+       'Forjó una gran amistad con Marco durante su prueba de 16 años y al final ayuda a Star a abrir los portales.']
+    ],
+    ['marco','glossaryck','star'],
+    [['كائنة سحرية','النيفرزون / اللجنة العليا','شعلة ومقصات الأبعاد','Page Turner'],['Magical Being','Neverzone / Commission','Flame & Scissors','Page Turner'],['Ser mágico','Neverzone / Comisión','Llama y tijeras','Page Turner']],
+    '#F28D77','✂'
+  ],
+  ['pony',1,['بوني هيد','Pony Head','Pony Head'],
+    [
+      ['أميرة مملكة السحاب وصديقة ستار الصاخبة منذ الطفولة. رأس يونيكورن طائر متباهية بنفسها ولسانها السليط، لكنها مستعدة دائماً لدعم ستار بطريقتها الفوضوية.',
+       'شهدت تحولات طريفة في حياتها بما فيها استبدال قرنها بقرن ميكانيكي في الموسم الثالث، ومع ذلك لم تتغير ثقتها العالية بنفسها أبداً.'],
+      ['Princess of the Cloud Kingdom and Star\'s loud, dramatic childhood best friend. A floating unicorn head who loves attention yet always shows up for Star in her own chaotic way.',
+       'Even after losing and replacing her horn in Season 3, her fierce confidence never dims for a second.'],
+      ['Princesa del Reino de las Nubes y ruidosa mejor amiga de la infancia de Star. Es una cabeza de unicornio flotante muy dramática pero leal.',
+       'Incluso tras recibir un cuerno mecánico en la tercera temporada, su confianza sigue intacta.']
+    ],
+    ['star'],
+    [['يونيكورن عائم','مملكة السحاب','القرن والبرق','Party with a Pony'],['Floating Unicorn','Cloud Kingdom','Horn & Sparkles','Party with a Pony'],['Unicornio flotante','Reino de las Nubes','Cuerno mágico','Party with a Pony']],
+    '#C9B6F2','🦄'
+  ],
+  ['jackie',1,['جاكي لين توماس','Jackie Lynn Thomas','Jackie Lynn Thomas'],
+    [
+      ['فتاة هادئة ومحبة للتزلج على اللوح في مدرسة إيكو كريك، وكانت إعجاب ماركو منذ الطفولة قبل أن يخرجا معاً في الموسم الثاني.',
+       'تُظهر نضجاً ولطفاً كبيرين عندما تدرك أن قلب ماركو منشغل بـميوني وستار، فتنهي علاقتهما باحترام وتواصل حياتها بسعادة.'],
+      ['A chill skateboarder at Echo Creek Academy and Marco\'s childhood crush who dates him in Season 2.',
+       'She handles their eventual breakup with grace and maturity, recognizing that Marco\'s heart truly belongs with Star and Mewni.'],
+      ['Una patinadora tranquila de la escuela de Marco y su amor de infancia durante la segunda temporada.',
+       'Demuestra gran madurez al comprender que el corazón de Marco pertenece a Star y a Mewni.']
+    ],
+    ['marco','janna'],
+    [['بشرية','الأرض','لوح التزلج والصدفة','Matchmaker'],['Human','Earth','Skateboard & Seashell','Matchmaker'],['Humana','Tierra','Patineta y caracola','Matchmaker']],
+    '#8AD9EE','🛹'
+  ],
+  ['rafael',2,['رافائيل دياز','Rafael Diaz','Rafael Díaz'],
+    [
+      ['والد ماركو الفنان المحب للحيوانات الأليفة والعائلة. استقبل ستار في بيته بترحاب صادق منذ اللحظة الأولى وعاملها كابنته.',
+       'يضفي مع زوجته أنجي جواً عائلياً دافئاً يشكّل الملاذ الآمن لستار وماركو على الأرض.'],
+      ['Marco\'s warm, artistic father who welcomes Star into the Diaz household with open arms and treats her like his own daughter.',
+       'Alongside Angie, he brings steady affection and humor to their home on Earth.'],
+      ['El padre artista de Marco, quien recibe a Star con calidez desde el primer día y la trata como a una hija más.',
+       'Junto a Angie, brinda un hogar lleno de cariño y humor en la Tierra.']
+    ],
+    ['marco','angie','star'],
+    [['بشري','الأرض','لوحات الرسم والكاميرا','Star Comes to Earth'],['Human','Earth','Paintings & Warmth','Star Comes to Earth'],['Humano','Tierra','Pintura y hogar','Star Comes to Earth']],
+    '#E2AC43','🎨'
+  ],
+  ['angie',2,['أنجي دياز','Angie Diaz','Angie Díaz'],
+    [
+      ['والدة ماركو الحنونة والمفعمة بالحيوية. تقرأ الشعر وتهتم بشدة بأن تشعر ستار بأن لها بيتاً وعائلة تحبها على الأرض.',
+       'في الموسم الرابع، تُرزق هي ورافائيل بابنة صغيرة تُدعى ماريپوسا، لتزداد العائلة بهجة ومغامرة.'],
+      ['Marco\'s caring, upbeat mother who loves poetry and makes sure Star always feels loved and at home on Earth.',
+       'In Season 4, she and Rafael welcome baby Mariposa, bringing even more joy to the Diaz family.'],
+      ['La cariñosa madre de Marco, amante de la poesía y siempre pendiente de que Star se sienta en casa.',
+       'En la cuarta temporada da la bienvenida a la pequeña Mariposa, llenando de alegría a la familia.']
+    ],
+    ['marco','rafael','star'],
+    [['بشرية','الأرض','الشعر ودفء العائلة','Star Comes to Earth'],['Human','Earth','Poetry & Care','Star Comes to Earth'],['Humana','Tierra','Poesía y cariño','Star Comes to Earth']],
+    '#F5B8C8','🌸'
+  ],
+  ['buff',3,['بف فروغ (إيفجيني)','Buff Frog','Buff Frog'],
+    [
+      ['اسمه الحقيقي إيفجيني، وهو وحش ضخم وقوي كان في البداية من أتباع لودو، لكنه يتغير جذرياً بعدما يتبنّى مجموعة من الشراغف الصغيرة ويصبح أباً محباً.',
+       'يتجاوز عداوته القديمة مع ستار ليصبح واحداً من أصدقائها المقربين ومستشاراً موثوقاً في قضايا الوحوش، قبل أن يرحل مؤقتاً بحثاً عن أمان لأطفاله ثم يعود في وقت الشدة.'],
+      ['Born Yvgeny Bulgoyaboff, he begins as one of Ludo\'s henchmen before becoming a devoted single father to twelve tadpoles.',
+       'Putting his past behind him, he grows into one of Star\'s truest friends and a respected bridge between Mewmans and monsters.'],
+      ['Su nombre real es Yvgeny. Comenzó en la banda de Ludo, pero cambia por completo al convertirse en un padre devoto de doce renacuajos.',
+       'Supera su rivalidad con Star y se vuelve uno de sus aliados más nobles y respetados.']
+    ],
+    ['ludo','star'],
+    [['وحش ضفدع','ميوني','أب لـ 12 شرغوفاً','Star Comes to Earth'],['Frog Monster','Mewni','Devoted Father','Star Comes to Earth'],['Monstruo rana','Mewni','Padre devoto','Star Comes to Earth']],
+    '#82C99A','🐸'
+  ],
+  ['meteora',3,['ميتيورا (الآنسة هاينس)','Meteora Butterfly','Meteora Butterfly'],
+    [
+      ['الابنة الحقيقية للملكة إكليبسا وغلوبغور والوريثة الشرعية لعرش ميوني. بعد حبس والديها، أُبدلت وهي رضيعة وتم محو ذكرياتها لتعيش كـ"الآنسة هاينس" مديرة مدرسة سانت أولغا الصارمة.',
+       'عندما تكتشف حقيقتها في الموسم الثالث، ينفجر غضبها المقموع لقرون في قوة هائلة تبتلع الأرواح، قبل أن تعيدها إكليبسا رضيعةً وتبدأ حياة جديدة دافئة إلى جانب ماريپوسا.'],
+      ['The true daughter of Queen Eclipsa and Globgor and rightful Butterfly heir. Switched at birth and raised as the strict Miss Heinous of St. Olga\'s, her past was erased for centuries.',
+       'Uncovering her identity unleashes immense magical fury in Season 3, until Eclipsa restores her to infancy—giving her a second chance at a loving childhood.'],
+      ['La hija legítima de Eclipsa y Globgor. Fue intercambiada al nacer y vivió durante siglos como la severa Srta. Heinous en Santa Olga.',
+       'Al descubrir la verdad desata un enorme poder en la tercera temporada, hasta que Eclipsa le da una segunda oportunidad como bebé.']
+    ],
+    ['eclipsa','globgor','star'],
+    [['نصف ميومانية / وحش','ميوني','علامات البرسيم','St. Olga\'s'],['Half-Mewman / Monster','Mewni','Clover Cheek Marks','St. Olga\'s'],['Mestiza real','Mewni','Tréboles en mejillas','St. Olga\'s']],
+    '#E89AB4','♣'
+  ],
+  ['globgor',2,['غلوبغور','Globgor','Globgor'],
+    [
+      ['زوج إكليبسا ووالد ميتيورا، وملك وحوش ذو حجم عملاق وقدرة على تغيير حجمه. صوّرته أساطير ميوني كوحش مرعب لا يرحم يلتهم الميومانيين.',
+       'لكن حين يتحرر من الكريستال في الموسم الرابع، يظهر أن غلوبغور قد ترك العنف منذ زمن طويل وصار أباً هادئاً ونباتياً حنوناً يعشق عائلته أكثر من أي قتال.'],
+      ['Eclipsa\'s husband and Meteora\'s father—a towering size-shifting monster feared across Mewni\'s history books as a ruthless beast.',
+       'Once freed from crystal in Season 4, he proves to be a gentle, reformed vegetarian and loving family man who only desires peace.'],
+      ['Esposo de Eclipsa y padre de Meteora, un monstruo gigante capaz de cambiar de tamaño que fue temido en las leyendas de Mewni.',
+       'Al ser liberado en la cuarta temporada demuestra ser un padre amable, pacífico y devoto de su familia.']
+    ],
+    ['eclipsa','meteora','star'],
+    [['وحش متغيّر الحجم','ميوني','تغيير الحجم والحنان','Conquer'],['Size-Shifter Monster','Mewni','Size-Shifting & Peace','Conquer'],['Monstruo gigante','Mewni','Cambio de tamaño','Conquer']],
+    '#B69EE8','🛡'
+  ],
+  ['kelly',1,['كيلي','Kelly','Kelly'],
+    [
+      ['فتاة هادئة المظهر وشجاعة تنحدر من بُعد "وولاند"، وتشتهر بشعرها الأخضر الضخم الذي تخبئ فيه السيوف وأحياناً أصدقاءها. صديقة مقربة لستار وماركو في المواسم المتأخرة.',
+       'تجمعها بماركو علاقة تفاهم خاصة ومواقف قتالية ممتعة، خصوصاً عند خوضهما تحديات بُعدها التقليدي معاً.'],
+      ['A calm yet fierce warrior from Woolandia whose massive green hair hides swords—and occasionally her friends. She becomes a close companion of Star and Marco.',
+       'She shares a strong warrior bond with Marco, helping him navigate tough emotions during later seasons.'],
+      ['Una guerrera serena y valiente de Woolandia cuyo enorme cabello verde oculta espadas. Se vuelve gran amiga de Star y Marco.',
+       'Comparte un vínculo especial de amistad y combate con Marco en las últimas temporadas.']
+    ],
+    ['marco','star','pony'],
+    [['وولاندية','وولاند / ميوني','السيوف والشعر الكثيف','Goblin Dogs'],['Woolandian','Woolandia','Hidden Swords','Goblin Dogs'],['Woolandesa','Woolandia','Espadas ocultas','Goblin Dogs']],
+    '#7FD49D','⚔'
+  ],
+  ['mina',3,['مينا لوفبيري','Mina Loveberry','Mina Loveberry'],
+    [
+      ['محاربة خالدة من عصر الملكة سولاريا خضعت لتجارب سحرية جعلتها جندية خارقة لا تهزم. بدت في البداية غريبة الأطوار تعيش على القمامة، قبل أن تتكشف خطورتها الحقيقية في الموسم الرابع.',
+       'تعصّبها الأعمى للتفوق الميوماني ورفضها لحكم إكليبسا يدفعها لقيادة جيش السولاريان—ما يجعلها القشة الأخيرة التي تقنع ستار بضرورة إنهاء السحر كله.'],
+      ['An ancient Solarian super-soldier created during Queen Solaria\'s reign. Initially appearing erratic and comical, she emerges in Season 4 as a dangerous extremist.',
+       'Her refusal to accept monster peace and her Solarian army push Mewni to crisis, ultimately convincing Star that magic itself must end.'],
+      ['Una antigua supersoldado solariana de la era de la reina Solaria. Aunque al principio parecía excéntrica, en la cuarta temporada se convierte en una amenaza extrema.',
+       'Su fanatismo contra los monstruos desencadena la crisis final que lleva a Star a destruir la magia.']
+    ],
+    ['moon','eclipsa','star'],
+    [['محاربة سولاريان','ميوني','درع السولاريان','Starstruck'],['Solarian Warrior','Mewni','Solarian Armor','Starstruck'],['Guerrera solariana','Mewni','Armadura solariana','Starstruck']],
+    '#F080A8','⚡'
+  ]
+];
+
+var $ = function(id){ return document.getElementById(id); };
+var lang = 'ar', cur = '', factIdx = 0;
+
+try{ lang = localStorage.getItem('sf_l') || ''; }catch(e){}
+if(!T[lang]){
+  var nl = (navigator.language || 'ar').slice(0,2);
+  lang = T[nl] ? nl : 'ar';
+}
+function saveLang(){ try{ localStorage.setItem('sf_l',lang); }catch(e){} }
+
+// توليد النجوم
+(function mkStars(p,n){
+  var frag = document.createDocumentFragment();
+  for(var k=0;k<n;k++){
+    var s = document.createElement('i');
+    s.className = 's';
+    var z = 1 + Math.random()*2.6;
+    s.style.cssText = 'width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;top:'+(Math.random()*100).toFixed(2)+'%;left:'+(Math.random()*100).toFixed(2)+'%;animation-delay:'+(Math.random()*4).toFixed(2)+'s;opacity:'+(.35+Math.random()*.65).toFixed(2);
+    frag.appendChild(s);
+  }
+  p.appendChild(frag);
+})($('stars'),36);
+
+function li(){ return LANGS.indexOf(lang); }
+function nm(c){ return c[2][li()]; }
+function bi(c){ return c[3][li()]; }
+function arr(){ return T[lang].d === 'rtl' ? '←' : '→'; }
+
+function lgui(){
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.d;
+  $('lb').textContent = lang.toUpperCase();
+  $('bk').textContent = (t.d === 'rtl' ? '→ ' : '← ') + t.bk;
+  var R = ['chars','eps','hid','starco','gal','bot','about'];
+  $('nv').innerHTML =
+    '<div class="lgrow">' +
+      [['ar','العربية'],['en','English'],['es','Español']].map(function(x){
+        return '<button class="chip'+(x[0]==lang?' on':'')+'" data-l="'+x[0]+'">'+x[1]+'</button>';
+      }).join('') +
+    '</div>' +
+    R.map(function(r,i){
+      return '<a href="#/'+r+'" class="'+(cur===r?'cur':'')+'">'+N[lang][i]+'</a>';
+    }).join('');
+  renderFooter();
+}
+
+function renderFooter(){
+  var t = T[lang];
+  var R = ['chars','eps','hid','starco','gal','bot','about'];
+  $('ft').innerHTML =
+    '<div class="ft-links">' +
+      '<a href="#/">'+t.home+'</a>' +
+      R.map(function(r,i){ return '<a href="#/'+r+'">'+N[lang][i]+'</a>'; }).join('') +
+    '</div>' +
+    '<div>'+t.ftNote+'</div>';
+}
+
+// رسم شعار كوكبة مميز لكل شخصية بدون صورة حقيقية
+function em(c){
+  var id = typeof c === 'string' ? c : c[0];
+  if(typeof IMG === 'object' && IMG[id]){
+    return '<img src="'+IMG[id]+'" alt="'+id+'" decoding="async">';
+  }
+  var col = (typeof c !== 'string' && c[6]) ? c[6] : '#E9C98A';
+  var sym = (typeof c !== 'string' && c[7]) ? c[7] : '✦';
+  var h = 0, i, k, p = [], s, a, r;
+  for(i=0;i<id.length;i++) h = (h*31 + id.charCodeAt(i))>>>0;
+  s = h;
+  for(k=0;k<7;k++){
+    s = (s*1103515245 + 12345)>>>0;
+    a = (s%360)*Math.PI/180;
+    s = (s*1103515245 + 12345)>>>0;
+    r = 16 + s%24;
+    p.push([50 + r*Math.cos(a), 50 + r*Math.sin(a)]);
+  }
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="46" fill="none" stroke="'+col+'" stroke-opacity=".55" stroke-width="1.5"/>' +
+    '<circle cx="50" cy="50" r="38" fill="none" stroke="#8AD9EE" stroke-opacity=".22" stroke-dasharray="3 3"/>' +
+    '<path d="M'+p.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'" fill="none" stroke="'+col+'" stroke-opacity=".45" stroke-width="1.2"/>' +
+    p.map(function(q,j){return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(j%3==0?2.6:1.5)+'" fill="#F6F1E4" fill-opacity=".8"/>';}).join('') +
+    '<text x="50" y="56" text-anchor="middle" font-size="24" fill="'+col+'">'+sym+'</text>' +
+  '</svg>';
+}
+
+function nz(x){
+  return x.toLowerCase()
+    .replace(/[\u064B-\u065F]/g,'')
+    .replace(/[\u0625\u0623\u0622]/g,'\u0627')
+    .replace(/\u0629/g,'\u0647')
+    .replace(/\u0649/g,'\u064A');
+}
+
+function tile(c){
+  var searchBlob = nz(c[2].join(' ') + ' ' + [].concat(bi(c)).join(' '));
+  return '<a class="card" href="#/c/'+c[0]+'" data-n="'+searchBlob.replace(/"/g,'')+'" data-c="'+c[1]+'">' +
+    '<div class="av">'+em(c)+'</div>' +
+    '<h3>'+nm(c)+'</h3>' +
+    '<small>'+c[2][1]+' • '+T[lang].c[c[1]]+'</small>' +
+  '</a>';
+}
+
+var stk = [], lastH = null, goingBack = false;
+var activeCat = 'all', activeSeason = 'all', activeHid = 'all';
+
+function route(){
+  var t = T[lang];
+  var raw = location.hash.replace(/^#\/?/,'');
+  var h = raw.replace(/\/$/,'');
+  var m = $('mn');
+  var R = ['chars','eps','hid','starco','gal','bot','about'];
+  var o = '';
+
+  if(lastH !== null && lastH !== h && !goingBack) stk.push(lastH);
+  goingBack = false;
+  lastH = h;
+  cur = h.split('/')[0];
+
+  lgui();
+  $('bk').hidden = (h === '');
+  window.scrollTo(0,0);
+
+  // الصفحة الرئيسية
+  if(h === ''){
+    o = '<section class="hero">' +
+      '<div class="hl-wrap"><img class="hl" src="'+getLogo()+'" alt="STAR VS FANS"></div>' +
+      '<div class="kick">'+t.k+'</div>' +
+      '<h1>'+t.h+'</h1>' +
+      '<p>'+t.i+'</p>' +
+      '<div class="hero-act">' +
+        '<a class="btn" href="#/chars">'+t.cta1+' '+arr()+'</a>' +
+        '<a class="btn sec" href="#/starco">💛 '+t.cta2+'</a>' +
+      '</div>' +
+    '</section>' +
+
+    '<div class="stats">' +
+      t.stats.map(function(s){
+        return '<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';
+      }).join('') +
+    '</div>' +
+
+    '<div class="grid">' +
+      R.slice(0,6).map(function(r,i){
+        return '<a class="card'+(i===0?' big':'')+(i===3?' gold':'')+'" href="#/'+r+'">' +
+          '<div class="c-ic">'+ICONS[i]+'</div>' +
+          '<h3>'+N[lang][i]+'</h3>' +
+          '<small>'+D[lang][i]+'</small>' +
+        '</a>';
+      }).join('') +
+    '</div>' +
+
+    '<div class="box fact-box">' +
+      '<div class="fact-top">' +
+        '<strong style="color:var(--gold);font-size:14px">'+t.factT+'</strong>' +
+        '<button class="chip" id="nextFact">✦ '+t.factBtn+'</button>' +
+      '</div>' +
+      '<p id="factTxt" style="margin:0;color:var(--iv);font-size:14.5px">'+FACTS[lang][factIdx % FACTS[lang].length]+'</p>' +
+    '</div>' +
+
+    '<a class="bar" href="#/bot"><span>✈️ '+t.jn+'</span><span style="color:var(--gold);font-weight:600">'+arr()+'</span></a>';
+  }
+
+  // دليل الشخصيات
+  else if(h === 'chars'){
+    o = '<h2>'+ICONS[0]+' '+N[lang][0]+'</h2>' +
+      '<p class="sub">'+D[lang][0]+'</p>' +
+      '<div class="tools">' +
+        '<input id="q" placeholder="'+t.q+'" aria-label="'+t.q+'">' +
+        '<span class="cnt" id="cntLbl">'+t.showing+' '+C.length+' '+t.of+' '+C.length+'</span>' +
+      '</div>' +
+      '<div class="tools" id="fl">' +
+        ['all',0,1,2,3].map(function(f,i){
+          var val = i===0 ? 'all' : String(f);
+          return '<button class="chip'+(activeCat===val?' on':'')+'" data-f="'+val+'">'+(i===0?t.all:t.c[f])+'</button>';
+        }).join('') +
+      '</div>' +
+      '<div class="grid cols3" id="cg">'+C.map(tile).join('')+'</div>' +
+      '<div class="box" id="nr" hidden>'+t.no+'</div>';
+  }
+
+  // ملف الشخصية
+  else if(h.indexOf('c/') === 0){
+    var id = h.slice(2), ix = -1;
+    C.forEach(function(c,i){ if(c[0] === id) ix = i; });
+    if(ix < 0) ix = 0;
+    var c = C[ix];
+    var p = C[(ix + C.length - 1) % C.length];
+    var n = C[(ix + 1) % C.length];
+    var hasPhoto = (typeof IMG === 'object' && IMG[c[0]]);
+    var meta = c[5] ? c[5][li()] : ['—','—','—','—'];
+
+    o = '<div class="cav'+(hasPhoto?' ph':'')+'">'+em(c)+'</div>' +
+      '<div class="kick" style="margin-top:16px">'+c[2][1]+' • '+t.c[c[1]]+'</div>' +
+      '<h2 style="font-size:clamp(24px,5vw,34px);margin:4px 0 10px">'+nm(c)+'</h2>' +
+      '<div class="meta-grid">' +
+        meta.map(function(val,mi){
+          return '<div class="meta-item"><small>'+t.meta[mi]+'</small><span>'+val+'</span></div>';
+        }).join('') +
+      '</div>' +
+      '<div class="box">' +
+        [].concat(bi(c)).map(function(par){ return '<p style="color:var(--iv);margin:0 0 10px">'+par+'</p>'; }).join('') +
+      '</div>' +
+      '<div class="box">' +
+        '<b>'+t.rl+'</b><div style="margin-top:8px">' +
+        c[4].map(function(r){
+          var rel = C.filter(function(y){ return y[0] === r; })[0];
+          return rel ? '<a class="pill" href="#/c/'+r+'">'+(rel[7]||'✦')+' '+nm(rel)+'</a>' : '';
+        }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="pg">' +
+        '<a class="chip" href="#/c/'+p[0]+'">'+(t.d==='rtl'?'→ ':'← ')+t.pv+': '+nm(p)+'</a>' +
+        '<a class="chip on" href="#/c/'+n[0]+'">'+t.nx+': '+nm(n)+' '+(t.d==='rtl'?'←':'→')+'</a>' +
+      '</div>';
+  }
+
+  // الحلقات والمواسم
+  else if(h === 'eps'){
+    o = '<h2>'+ICONS[1]+' '+N[lang][1]+'</h2>' +
+      '<p class="sub">'+D[lang][1]+'</p>' +
+      '<div class="tools" id="sfl">' +
+        '<button class="chip'+(activeSeason==='all'?' on':'')+'" data-s="all">'+t.allS+'</button>' +
+        SEASONS.map(function(s,idx){
+          return '<button class="chip'+(activeSeason===s.id?' on':'')+'" data-s="'+s.id+'">'+(lang==='ar'?'الموسم '+(idx+1):lang==='en'?'Season '+(idx+1):'Temporada '+(idx+1))+'</button>';
+        }).join('') +
+      '</div>' +
+      '<div id="epList">' + renderSeasonsHtml() + '</div>';
+  }
+
+  // التفاصيل الخفية
+  else if(h === 'hid'){
+    o = '<h2>'+ICONS[2]+' '+N[lang][2]+'</h2>' +
+      '<p class="sub">'+D[lang][2]+'</p>' +
+      '<div class="tools" id="hfl">' +
+        ['all',0,1,2].map(function(f,i){
+          var val = i===0 ? 'all' : String(f);
+          return '<button class="chip'+(activeHid===val?' on':'')+'" data-h="'+val+'">'+(i===0?t.all:t.hl[f])+'</button>';
+        }).join('') +
+      '</div>' +
+      '<div id="hidList">' + renderHiddenHtml() + '</div>';
+  }
+
+  // Starco
+  else if(h === 'starco'){
+    var sc = STARCO[lang];
+    o = '<h2>'+ICONS[3]+' '+N[lang][3]+'</h2>' +
+      '<p class="sub">'+D[lang][3]+'</p>' +
+      '<div class="box" style="border-color:rgba(242,207,110,.35)">'+sc.intro+'</div>' +
+      '<div class="tools"><button class="chip" id="toggleAllSp">'+t.spAll+'</button></div>' +
+      '<div class="tl">' +
+        sc.steps.map(function(st,idx){
+          return '<div class="tl-item box">' +
+            '<span class="badge">'+st.s+'</span>' +
+            '<h3 style="margin-top:8px;color:var(--iv)">'+st.t+'</h3>' +
+            '<p style="color:var(--soft);margin:6px 0 0">'+st.d+'</p>' +
+            (st.sp ? '<div class="sp-wrap"><button class="chip sp-btn" data-sp="sc'+idx+'">👁 '+t.sp+'</button><p class="sp" id="sc'+idx+'">'+st.sp+'</p></div>' : '') +
+          '</div>';
+        }).join('') +
+      '</div>';
+  }
+
+  // معرض المعجبين
+  else if(h === 'gal'){
+    o = '<h2>'+ICONS[4]+' '+N[lang][4]+'</h2>' +
+      '<p class="sub">'+D[lang][4]+'</p>' +
+      '<div class="box">'+t.gl+'</div>' +
+      '<div class="grid cols3 cols1m">' +
+        t.galCats.map(function(g){
+          return '<div class="gal-slot"><div class="g-ic">'+g[0]+'</div><h3 style="font-size:16px">'+g[1]+'</h3><small style="color:var(--soft)">'+g[2]+'</small></div>';
+        }).join('') +
+      '</div>' +
+      '<div class="box"><h3>'+t.galHow+'</h3><p style="color:var(--soft);margin:4px 0 14px">'+t.galSteps+'</p>' +
+        '<a class="btn" href="https://t.me/Starvsfans" target="_blank" rel="noopener">✈️ '+t.tg+'</a>' +
+      '</div>';
+  }
+
+  // قناة تيليغرام
+  else if(h === 'bot'){
+    o = '<h2>'+ICONS[5]+' '+N[lang][5]+'</h2>' +
+      '<p class="sub">'+D[lang][5]+'</p>' +
+      '<div class="box">'+t.td+'</div>' +
+      '<div class="grid cols3 cols1m">' +
+        t.botItems.map(function(b){
+          return '<div class="box" style="margin:0"><h4 style="color:var(--gold)">'+b[0]+'</h4><p style="color:var(--soft);margin:6px 0 0;font-size:14px">'+b[1]+'</p></div>';
+        }).join('') +
+      '</div>' +
+      '<div class="box" style="text-align:center;margin-top:14px"><a class="btn" href="https://t.me/Starvsfans" target="_blank" rel="noopener">✈️ '+t.tg+'</a></div>';
+  }
+
+  // عن الموقع
+  else if(h === 'about'){
+    o = '<h2>'+ICONS[6]+' '+N[lang][6]+'</h2>' +
+      '<p class="sub">'+D[lang][6]+'</p>' +
+      '<div class="box">'+t.ab+'</div>' +
+      '<div class="stats">' +
+        t.stats.map(function(s){
+          return '<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';
+        }).join('') +
+      '</div>' +
+      '<div class="box"><a class="btn sec" href="#/chars">'+t.cta1+' '+arr()+'</a></div>';
+  }
+
+  // مسار غير معروف -> الرئيسية
+  else{
+    location.hash = '#/';
+    return;
+  }
+
+  m.innerHTML = o;
+  m.style.animation = 'none';
+  void m.offsetWidth;
+  m.style.animation = '';
+
+  if(h === 'chars') flt();
+}
+
+function renderSeasonsHtml(){
+  var t = T[lang];
+  return SEASONS.filter(function(s){
+    return activeSeason === 'all' || activeSeason === s.id;
+  }).map(function(s){
+    var d = s[lang];
+    return '<div class="box">' +
+      '<span class="badge cyan">'+d.tag+'</span>' +
+      '<h3 style="margin-top:8px;font-size:19px;color:var(--iv)">'+d.title+'</h3>' +
+      '<small style="color:var(--gold);display:block;margin-bottom:8px">'+d.info+'</small>' +
+      '<p style="color:var(--soft);margin:0 0 10px">'+d.sum+'</p>' +
+      '<div style="margin-bottom:6px"><strong style="font-size:13px;color:var(--iv)">'+t.keyEp+'</strong></div>' +
+      '<div>'+d.eps.map(function(e){ return '<span class="pill">✦ '+e+'</span>'; }).join('')+'</div>' +
+      '<div class="sp-wrap">' +
+        '<button class="chip sp-btn" data-sp="sp_'+s.id+'">👁 '+t.sp+'</button>' +
+        '<p class="sp" id="sp_'+s.id+'">'+d.sp+'</p>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderHiddenHtml(){
+  var t = T[lang];
+  var badgeCls = ['','cyan','rose'];
+  return HIDDEN.filter(function(item){
+    return activeHid === 'all' || String(item.cat) === activeHid;
+  }).map(function(item){
+    var d = item[lang];
+    return '<div class="box">' +
+      '<span class="badge '+badgeCls[item.cat]+'">'+t.hl[item.cat]+'</span>' +
+      '<h3 style="margin-top:8px;color:var(--iv)">'+d.t+'</h3>' +
+      '<p style="color:var(--soft);margin:6px 0 0">'+d.b+'</p>' +
+    '</div>';
+  }).join('');
+}
+
+function flt(){
+  var qEl = $('q');
+  if(!qEl) return;
+  var q = nz(qEl.value || '');
+  var n = 0;
+  document.querySelectorAll('#cg .card').forEach(function(c){
+    var ok = c.getAttribute('data-n').indexOf(q) > -1 && (activeCat === 'all' || c.getAttribute('data-c') === activeCat);
+    c.hidden = !ok;
+    if(ok) n++;
+  });
+  var nr = $('nr');
+  if(nr) nr.hidden = n > 0;
+  var cl = $('cntLbl');
+  if(cl) cl.textContent = T[lang].showing + ' ' + n + ' ' + T[lang].of + ' ' + C.length;
+}
+
+// مستمعي الأحداث
+$('nv').onclick = function(e){
+  var l = e.target.getAttribute('data-l');
+  if(l){ lang = l; saveLang(); route(); }
+};
+$('mb').setAttribute('aria-expanded','false');
+$('mb').onclick = function(e){
+  e.stopPropagation();
+  var o = $('nv').classList.toggle('show');
+  $('mb').setAttribute('aria-expanded', String(o));
+};
+document.addEventListener('click', function(){
+  $('nv').classList.remove('show');
+  $('mb').setAttribute('aria-expanded','false');
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') $('nv').classList.remove('show');
+});
+$('bk').onclick = function(){
+  var p = stk.pop();
+  goingBack = true;
+  location.hash = '#/' + (p || '');
+};
+$('lb').onclick = function(){
+  lang = lang === 'ar' ? 'en' : lang === 'en' ? 'es' : 'ar';
+  saveLang();
+  route();
+};
+$('sb').onclick = function(){
+  location.hash = '#/chars';
+  setTimeout(function(){ var q = $('q'); if(q) q.focus(); }, 120);
+};
+
+document.addEventListener('input', function(e){
+  if(e.target.id === 'q') flt();
+});
+
+document.addEventListener('click', function(e){
+  var t = e.target;
+
+  // تصفية الشخصيات
+  var f = t.getAttribute && t.getAttribute('data-f');
+  if(f !== null){
+    activeCat = f;
+    document.querySelectorAll('#fl .chip').forEach(function(b){ b.classList.toggle('on', b === t); });
+    flt();
+    return;
+  }
+
+  // تصفية المواسم
+  var s = t.getAttribute && t.getAttribute('data-s');
+  if(s !== null){
+    activeSeason = s;
+    document.querySelectorAll('#sfl .chip').forEach(function(b){ b.classList.toggle('on', b === t); });
+    var el = $('epList');
+    if(el) el.innerHTML = renderSeasonsHtml();
+    return;
+  }
+
+  // تصفية التفاصيل الخفية
+  var h = t.getAttribute && t.getAttribute('data-h');
+  if(h !== null){
+    activeHid = h;
+    document.querySelectorAll('#hfl .chip').forEach(function(b){ b.classList.toggle('on', b === t); });
+    var hl = $('hidList');
+    if(hl) hl.innerHTML = renderHiddenHtml();
+    return;
+  }
+
+  // إظهار / إخفاء الحرق الفردي
+  var spId = t.getAttribute && t.getAttribute('data-sp');
+  if(spId){
+    var targetSp = $(spId);
+    if(targetSp) targetSp.classList.toggle('v');
+    return;
+  }
+
+  // إظهار / إخفاء كل الحرق في Starco
+  if(t.id === 'toggleAllSp'){
+    var allSp = document.querySelectorAll('.sp');
+    var anyHidden = Array.prototype.some.call(allSp, function(x){ return !x.classList.contains('v'); });
+    allSp.forEach(function(x){ x.classList.toggle('v', anyHidden); });
+    t.textContent = anyHidden ? T[lang].spHide : T[lang].spAll;
+    return;
+  }
+
+  // تبديل حقيقة سحرية عشوائية
+  if(t.id === 'nextFact'){
+    factIdx = (factIdx + 1) % FACTS[lang].length;
+    var ft = $('factTxt');
+    if(ft) ft.textContent = FACTS[lang][factIdx];
+  }
+});
+
+// زر الصعود للأعلى
+var topBtn = $('topBtn');
+window.addEventListener('scroll', function(){
+  topBtn.classList.toggle('show', window.scrollY > 260);
+}, {passive:true});
+topBtn.onclick = function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+window.addEventListener('hashchange', function(){
+  activeCat = 'all';
+  route();
+});
+
+route();
+</script>
+</body>
+</html>
